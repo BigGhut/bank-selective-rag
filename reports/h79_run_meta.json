@@ -1,0 +1,40 @@
+{
+  "protocol": "H7.9",
+  "seed": 42,
+  "git": null,
+  "dirty": null,
+  "not_a_git_repo": true,
+  "sha256": {
+    "src/rag/__init__.py": "46d74071a214407c6b84bde0794b41d1a3403999789c5f294a196378788f7946",
+    "src/rag/agent.py": "3131f809fc72da659169d9616c0982c9878bafc4a18ac79edd8d6414e8ae84bd",
+    "src/rag/confidence.py": "0e90831c7cae03e22183f032808cdb11f719943879af31b16202fe775d42db71",
+    "src/rag/embed.py": "62c41f870ef0e872837edf83a40045484edc89c5f05a5c5cde795690814f0f7e",
+    "src/rag/gates.py": "89f5b6a010323536625fb929e216f8b1c5e1c16376a56ea2b7b9ea9c1c50a2a6",
+    "src/rag/generate.py": "37692fca68c70865b9a32fc9dd965f2c69804aa3d8cee1350a3a06d53a97d35b",
+    "src/rag/index.py": "26d283d8cd9c6c2553183ad7290bb380b1bc0c29662c6af790b9c4a4152f78a3",
+    "src/rag/kb.py": "67a67b5dfdc13b89bdaf0a66b5f57d15d84171f8df4f229a638cfc100747b5e1",
+    "src/rag/llm.py": "ff4667e9839046b4af12b4b66ef254f8b8b9e8500925ae2f33cc7dbd702c7398",
+    "src/rag/mvp.py": "4e5a8e2b02d005036cb77681bcdf8d9c7ddfbb6e06156e8160373bba7e6b6df9",
+    "src/rag/p_hat.py": "5da7b54a7dde84b2c3becb6ee16e9b385ae2f545bd77e39a3094e66eb0b77a8f",
+    "src/rag/types.py": "23e49cc12fb39201c3f57f1a5b6b3b7e55d139513f4340269cbaa7518573ac30",
+    "config/params.yaml": "e2ae167afaf28683ff4fdd3ddca71102967bf0365ff24e0c4c120c399511f816"
+  },
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.9",
+    "pytest": "9.0.3",
+    "datasets": "4.6.0",
+    "rank-bm25": "0.2.2",
+    "torch": "2.12.0+cu130",
+    "transformers": "5.11.0"
+  },
+  "baseline_pytest_before_edits": "121 passed, 2 warnings in 68.89s",
+  "n_boot": 1000,
+  "note": "Weights frozen in h79_weights.json on the first fit, before the gate. A mask bug counted one near-miss row as calib-A and aborted before delta; the fix does not refit weights."
+}

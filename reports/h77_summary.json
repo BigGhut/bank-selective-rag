@@ -1,0 +1,188 @@
+{
+  "h772": {
+    "T": 1.177853,
+    "nll_calib": 0.575357,
+    "nll_test_raw": 0.5613,
+    "nll_test_cal": 0.561047,
+    "ece_full_raw": 0.023489,
+    "ece_full_cal": 0.034528,
+    "ece_test_raw": 0.030991,
+    "ece_test_cal": 0.039532,
+    "tau_raw": 0.4597,
+    "profit_raw": 39.43,
+    "gap_raw": -2.6362,
+    "tau_cal": 0.4597,
+    "profit_cal": 39.495,
+    "gap_cal": 1.593,
+    "gap_abs_raw": 2.6362,
+    "gap_abs_cal": 1.593,
+    "pass_ece": false,
+    "pass_gap": false,
+    "pass_profit": false,
+    "profit_test_cal": 39.1857,
+    "gap_test_raw": -3.1713,
+    "gap_test_cal": 0.724,
+    "multiseed": [
+      {
+        "seed": 1,
+        "T": 1.2745,
+        "profit_raw": 38.1812,
+        "profit_cal": 38.0438
+      },
+      {
+        "seed": 7,
+        "T": 1.0405,
+        "profit_raw": 34.8,
+        "profit_cal": 34.8
+      },
+      {
+        "seed": 11,
+        "T": 1.1549,
+        "profit_raw": 36.925,
+        "profit_cal": 36.925
+      },
+      {
+        "seed": 99,
+        "T": 0.8753,
+        "profit_raw": 40.9562,
+        "profit_cal": 40.9562
+      }
+    ],
+    "multiseed_mean_raw": 37.7156,
+    "multiseed_mean_cal": 37.6812,
+    "pass_multiseed": false,
+    "verdict": "reject"
+  },
+  "h771": {
+    "T": 1.177853,
+    "use_cal": true,
+    "taus": {
+      "A": 0.05,
+      "B": 0.05,
+      "C": 0.05,
+      "D": 0.3633,
+      "unknown": 0.4356
+    },
+    "chow_tau": {
+      "A": 0.6222,
+      "B": 0.6513,
+      "C": 0.7043,
+      "D": 0.8162,
+      "unknown": 0.8162
+    },
+    "n_escalate_per_risk": 230,
+    "n_escalate_milp": 300,
+    "capacity": 300,
+    "profit_per_risk": 37.065,
+    "ci_per_risk": [
+      32.1229,
+      41.6739
+    ],
+    "profit_milp": 38.33,
+    "ci_milp": [
+      33.6523,
+      42.4707
+    ],
+    "gap_vs_milp": -1.265,
+    "ci_overlap": true,
+    "answer_AB": 1.0,
+    "answer_Dunk": 0.4785,
+    "pass_point_gap": false,
+    "pass_capacity": true,
+    "pass_shares": false,
+    "multiseed_gaps": [
+      0.0,
+      -1.1125,
+      1.3875,
+      -0.4625
+    ],
+    "multiseed_mean_gap": -0.0469,
+    "pass_multiseed_gap": false,
+    "verdict": "reject"
+  },
+  "h771_raw_p_hat": {
+    "T": 1.0,
+    "use_cal": false,
+    "taus": {
+      "A": 0.05,
+      "B": 0.05,
+      "C": 0.05,
+      "D": 0.3392,
+      "unknown": 0.3633
+    },
+    "chow_tau": {
+      "A": 0.6222,
+      "B": 0.6513,
+      "C": 0.7043,
+      "D": 0.8162,
+      "unknown": 0.8162
+    },
+    "n_escalate_per_risk": 207,
+    "n_escalate_milp": 300,
+    "capacity": 300,
+    "profit_per_risk": 36.8,
+    "ci_per_risk": [
+      31.6817,
+      41.4535
+    ],
+    "profit_milp": 38.33,
+    "ci_milp": [
+      33.6523,
+      42.4707
+    ],
+    "gap_vs_milp": -1.53,
+    "ci_overlap": true,
+    "answer_AB": 1.0,
+    "answer_Dunk": 0.5306,
+    "pass_point_gap": false,
+    "pass_capacity": true,
+    "pass_shares": false,
+    "multiseed_gaps": [
+      0.0,
+      -1.1875,
+      1.85,
+      -0.4625
+    ],
+    "multiseed_mean_gap": 0.05,
+    "pass_multiseed_gap": false,
+    "verdict": "reject"
+  },
+  "h773": {
+    "T": 1.177853,
+    "use_cal": true,
+    "tau_hybrid": 0.912,
+    "tau_conformal": 0.912,
+    "n_test": 1400,
+    "capacity_test": 210,
+    "coverage_hybrid": 0.0286,
+    "coverage_conformal": 0.0286,
+    "sel_err_hybrid": 0.1,
+    "profit_hybrid": -47.6571,
+    "profit_conformal": -47.6571,
+    "n_escalate_test_hybrid": 1360,
+    "pass_sel_err": true,
+    "pass_profit_pos": false,
+    "pass_vs_conformal": true,
+    "pass_coverage_band": false,
+    "verdict": "reject"
+  },
+  "h773_raw_p_hat": {
+    "T": 1.0,
+    "use_cal": false,
+    "tau_hybrid": 0.9401,
+    "tau_conformal": 0.9401,
+    "n_test": 1400,
+    "capacity_test": 210,
+    "coverage_hybrid": 0.0286,
+    "coverage_conformal": 0.0286,
+    "sel_err_hybrid": 0.1,
+    "profit_hybrid": -47.6571,
+    "profit_conformal": -47.6571,
+    "n_escalate_test_hybrid": 1360,
+    "pass_sel_err": true,
+    "pass_profit_pos": false,
+    "pass_vs_conformal": true,
+    "pass_coverage_band": false,
+    "verdict": "reject"
+  }
+}

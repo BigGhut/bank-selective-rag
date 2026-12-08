@@ -1,0 +1,15 @@
+{
+  "hit_at_5": 1.0,
+  "auroc_v0": 0.75625,
+  "mean_p_v0_gold": 0.8667876020143854,
+  "mean_p_v0_probe": 0.6624401544360587,
+  "gold_actions": {
+    "answer": 14,
+    "escalate": 6
+  },
+  "probe_unknown_actions_if_v1_policy": {
+    "escalate": 13,
+    "answer": 3
+  },
+  "note": "v0 scores; policy actions in this file follow agent p_hat=v1"
+}

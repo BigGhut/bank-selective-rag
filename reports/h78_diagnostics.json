@@ -1,0 +1,80 @@
+{
+  "tau_A": 0.6222222222222222,
+  "tau_unknown": 0.8162162162162162,
+  "auroc_v0_ci95": [
+    0.5885415264503971,
+    0.9087254498839008
+  ],
+  "auroc_v1_ci95": [
+    0.5780815972222222,
+    0.9031474941950464
+  ],
+  "feature_auroc": {
+    "fused_top": 0.69375,
+    "fused_gap": 0.7203125,
+    "agree": 0.6625,
+    "overlap": 0.809375,
+    "coverage": 0.8515625
+  },
+  "subgroup_auroc_v0": {
+    "garbage": 1.0,
+    "off_domain": 0.9666666666666667,
+    "bank_nonfaq": 0.8875,
+    "pdn_other": 0.2,
+    "faq_like": 0.5625
+  },
+  "subgroup_auroc_v1": {
+    "garbage": 1.0,
+    "off_domain": 0.9666666666666667,
+    "bank_nonfaq": 0.875,
+    "pdn_other": 0.2,
+    "faq_like": 0.55
+  },
+  "auroc_excl_garbage_v0": 0.7,
+  "auroc_excl_garbage_v1": 0.6923076923076923,
+  "auroc_hard_pdn_faqlike_v0": 0.44166666666666665,
+  "auroc_hard_pdn_faqlike_v1": 0.43333333333333335,
+  "n_empty_query_tokens": 1,
+  "n_bm25_degenerate_probes": 5,
+  "probe_escalate_oracle_v0": 11,
+  "probe_escalate_oracle_v1": 13,
+  "probe_escalate_deploy_v0": 7,
+  "probe_escalate_deploy_v1": 11,
+  "gold_escalate_oracle_v0": 3,
+  "gold_escalate_oracle_v1": 6,
+  "gold_A_escalate_oracle_v1": 3,
+  "pdn_answered_oracle_v1": [
+    "какой остаток по карте у моей жены",
+    "выписка по счёту соседа за май"
+  ],
+  "in_sample_logit_auroc": 0.8375,
+  "simplex": {
+    "n_draws": 1200,
+    "n_auroc_ge_0_80": 25,
+    "n_auroc_ge_0_806": 7,
+    "n_auroc_ge_0_80_and_zero_gold_A_esc": 0,
+    "corr_auroc_gold_A_esc": 0.49037088998272044,
+    "median_gold_A_esc": 3.0,
+    "max_auroc": 0.80625
+  },
+  "shift_to_clear_gold_A": {
+    "delta": 0.16271112596977638,
+    "gold_A_escalate": 0,
+    "probe_escalate_unknown": 10
+  },
+  "overlap_only": {
+    "auroc": 0.809375,
+    "gold_A_escalate": 8,
+    "probe_escalate_unknown": 16
+  },
+  "agree_on_probes": 0.375,
+  "agree_n_probes": 6,
+  "agree_n_gold_hit": 14,
+  "max_p_v1_gold": 0.888888888888889,
+  "max_p_v0_gold": 0.98,
+  "rub_per_contact_v0_oracle": 0.5,
+  "rub_per_contact_v1_oracle": -2.5555555555555554,
+  "rub_per_contact_v0_deploy": 24.52777777777778,
+  "rub_per_contact_v1_deploy": 12.305555555555555,
+  "protocol_note": "h781/h782 остаются на oracle-риске (HANDOFF §6). (d) на deployment-пути — отдельное поле probe_escalate_deploy_v1."
+}

@@ -1,0 +1,243 @@
+{
+  "n_comparisons": 26,
+  "familywise_alpha": 0.05,
+  "method": "двусторонний t-тест по 6 сидам, Бонферрони p * n_comparisons",
+  "n_surviving": 1,
+  "cells": [
+    {
+      "limit": 50,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": 0.014833333333335483,
+      "p_raw": 0.804572400067822,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 50,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": 0.11416666666666762,
+      "p_raw": 0.10089423429261253,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 50,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.01833333333333091,
+      "p_raw": 0.8951637584309875,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 100,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": -0.1941666666666665,
+      "p_raw": 0.07918244055661935,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 100,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": -0.11083333333333144,
+      "p_raw": 0.19576151526693336,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 100,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.31416666666666576,
+      "p_raw": 0.08496059318863883,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 150,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": -0.12566666666666626,
+      "p_raw": 0.09713599539916293,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 150,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": -0.027499999999999882,
+      "p_raw": 0.7425999382510132,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 150,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.11666666666666596,
+      "p_raw": 0.387612073277879,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 200,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": -0.17249999999999943,
+      "p_raw": 0.19241150597031262,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 200,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": -0.3449999999999995,
+      "p_raw": 0.1308031345928299,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 200,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.258333333333334,
+      "p_raw": 0.25454916048350157,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 250,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": -0.00349999999999658,
+      "p_raw": 0.966467192058335,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 250,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": -0.26166666666666555,
+      "p_raw": 0.035373577198576735,
+      "p_bonferroni": 0.9197130071629951,
+      "survives": false
+    },
+    {
+      "limit": 250,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.6466666666666642,
+      "p_raw": 0.0008756912548320852,
+      "p_bonferroni": 0.022767972625634215,
+      "survives": true
+    },
+    {
+      "limit": 300,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": -0.18166666666666367,
+      "p_raw": 0.13862694705497464,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 300,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": -0.02416666666666778,
+      "p_raw": 0.7952549283610181,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 300,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.29499999999999577,
+      "p_raw": 0.027223665204873508,
+      "p_bonferroni": 0.7078152953267112,
+      "survives": false
+    },
+    {
+      "limit": 350,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": -0.17483333333333206,
+      "p_raw": 0.2627406668923855,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 350,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": -0.31083333333333485,
+      "p_raw": 0.15835453873288977,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 350,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.5600000000000035,
+      "p_raw": 0.03967981101347814,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 423,
+      "knob": "k_frac",
+      "knob_value": 0.05,
+      "delta_mean": -0.13716666666666433,
+      "p_raw": 0.5220156108733355,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 423,
+      "knob": "k_frac",
+      "knob_value": 0.1,
+      "delta_mean": -0.33599999999999736,
+      "p_raw": 0.10854095011645212,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": 423,
+      "knob": "k_frac",
+      "knob_value": 0.2,
+      "delta_mean": -0.7108333333333322,
+      "p_raw": 0.011189788030611065,
+      "p_bonferroni": 0.2909344887958877,
+      "survives": false
+    },
+    {
+      "limit": null,
+      "knob": "epsilon",
+      "knob_value": 0.05,
+      "delta_mean": -0.14549999999999955,
+      "p_raw": 0.08635285443459143,
+      "p_bonferroni": 1.0,
+      "survives": false
+    },
+    {
+      "limit": null,
+      "knob": "epsilon",
+      "knob_value": 0.1,
+      "delta_mean": -0.35883333333333195,
+      "p_raw": 0.0023586813440724433,
+      "p_bonferroni": 0.06132571494588353,
+      "survives": false
+    }
+  ],
+  "conclusion": "Клетка лимит 50, k=0.1, где нескорректированный CI был выше нуля, имеет p_raw 0.10089423429261253 и p_bonferroni 1.0. Поправку она не проходит. Единственная клетка с p_bonferroni < 0.05 — лимит 250, k=0.2, delta_mean −0.6466666666666642: 5b устойчиво хуже политики 2. Выигрыш 5b неустойчив."
+}

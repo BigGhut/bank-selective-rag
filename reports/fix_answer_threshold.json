@@ -1,0 +1,117 @@
+{
+  "formula": "p* = (C_err_net + C_answer - C_human·t - C_escalate) / (S + R + C_err_net); старый порог = (C_human·t + C_err_net) / (S + C_err_net + R)",
+  "note": "Ожидаемая прибыль — среднее e_answer / e_escalate по решению. Политика 5 вычитает C_exp за вызов p_exp. Порог используют только политика 2 и серая зона политики 5. MILP сравнивает сами EP и от формулы порога не зависит.",
+  "stream": {
+    "n": 2000,
+    "seed": 42,
+    "tight_capacity": 300
+  },
+  "costs": {
+    "S": 120.0,
+    "R": 0.0,
+    "C_human_t": 52.0,
+    "C_answer": 2.0,
+    "C_escalate": 0.0
+  },
+  "thresholds_by_risk": {
+    "A": {
+      "C_err_net": 60.0,
+      "old": 0.6222222222222222,
+      "new": 0.05555555555555555
+    },
+    "B": {
+      "C_err_net": 75.0,
+      "old": 0.6512820512820513,
+      "new": 0.1282051282051282
+    },
+    "C": {
+      "C_err_net": 110.0,
+      "old": 0.7043478260869566,
+      "new": 0.2608695652173913
+    },
+    "D": {
+      "C_err_net": 250.0,
+      "old": 0.8162162162162162,
+      "new": 0.5405405405405406
+    },
+    "unknown": {
+      "C_err_net": 250.0,
+      "old": 0.8162162162162162,
+      "new": 0.5405405405405406
+    }
+  },
+  "policies": [
+    {
+      "policy": "0_always",
+      "n": 2000,
+      "n_decisions_changed": 0,
+      "n_answer_before": 2000,
+      "n_answer_after": 2000,
+      "expected_profit_before": 27.671264516186213,
+      "expected_profit_after": 27.671264516186213,
+      "delta_expected_profit": 0.0
+    },
+    {
+      "policy": "1_accuracy",
+      "n": 2000,
+      "n_decisions_changed": 0,
+      "n_answer_before": 1567,
+      "n_answer_after": 1567,
+      "expected_profit_before": 42.10980688409145,
+      "expected_profit_after": 42.10980688409145,
+      "delta_expected_profit": 0.0
+    },
+    {
+      "policy": "2_profit",
+      "n": 2000,
+      "n_decisions_changed": 352,
+      "n_answer_before": 1225,
+      "n_answer_after": 1577,
+      "expected_profit_before": 29.61384203007997,
+      "expected_profit_after": 42.88694980827077,
+      "delta_expected_profit": 13.273107778190802
+    },
+    {
+      "policy": "2_overtime",
+      "n": 2000,
+      "n_decisions_changed": 352,
+      "n_answer_before": 1225,
+      "n_answer_after": 1577,
+      "expected_profit_before": 17.26384203007997,
+      "expected_profit_after": 39.68894980827077,
+      "delta_expected_profit": 22.4251077781908
+    },
+    {
+      "policy": "3_milp",
+      "n": 2000,
+      "n_decisions_changed": 0,
+      "n_answer_before": 1700,
+      "n_answer_after": 1700,
+      "expected_profit_before": 41.005332317917656,
+      "expected_profit_after": 41.005332317917656,
+      "delta_expected_profit": 0.0
+    },
+    {
+      "policy": "4_conformal_test",
+      "n": 1400,
+      "n_decisions_changed": 0,
+      "n_answer_before": 40,
+      "n_answer_after": 40,
+      "expected_profit_before": -47.31825864511933,
+      "expected_profit_after": -47.31825864511933,
+      "delta_expected_profit": 0.0
+    },
+    {
+      "policy": "5_dynamic",
+      "n": 2000,
+      "n_decisions_changed": 366,
+      "n_answer_before": 1210,
+      "n_answer_after": 1576,
+      "expected_profit_before": 27.3995374340914,
+      "expected_profit_after": 42.60340421336729,
+      "delta_expected_profit": 15.203866779275891
+    }
+  ],
+  "policy2_overtime_realized_after": 36.147,
+  "sensitivity": "От порога зависят решения политики 2: доля эскалаций H7.8 (e) и H7.9.2 (d) и рублёвые сравнения deploy. AUROC H7.9.1, H7.9.3 и H8.1 от порога не зависят. Замороженные reports/h7* не переписывались."
+}

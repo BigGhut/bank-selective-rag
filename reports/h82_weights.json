@@ -1,0 +1,31 @@
+{
+  "hypothesis": "H8.2",
+  "seed": 42,
+  "pool": "20 gold + 13 non-garbage probes",
+  "rule": "w_i ∝ max(AUROC_i - 0.5, 0); L1 over coverage, fused_gap, fused_top, ce_top, ce_margin",
+  "feature_auroc": {
+    "coverage": 0.8961538461538462,
+    "fused_gap": 0.9461538461538461,
+    "fused_top": 0.9807692307692307,
+    "ce_top": 0.9807692307692307,
+    "ce_margin": 0.9461538461538461
+  },
+  "raw_max_auroc_minus_half": {
+    "coverage": 0.3961538461538462,
+    "fused_gap": 0.4461538461538461,
+    "fused_top": 0.4807692307692307,
+    "ce_top": 0.4807692307692307,
+    "ce_margin": 0.4461538461538461
+  },
+  "weights": {
+    "w_coverage": 0.17606837606837608,
+    "w_gap": 0.19829059829059828,
+    "w_fused": 0.21367521367521367,
+    "w_ce_top": 0.21367521367521367,
+    "w_ce_margin": 0.19829059829059828,
+    "floor": 0.02,
+    "ceil": 0.98
+  },
+  "frozen": true,
+  "weights_source": "fitted_this_run"
+}

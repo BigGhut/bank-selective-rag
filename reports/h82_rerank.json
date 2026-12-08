@@ -1,0 +1,149 @@
+{
+  "hypothesis": "H8.2",
+  "stage": 1,
+  "stage1_is_confirmation": false,
+  "accept": false,
+  "stage1_necessary_ok": true,
+  "accept_blocked_reason": "слепой этап 2 не собран: этот чат видел скоры",
+  "default_agent_version": "v1",
+  "default_rerank_enabled": false,
+  "default_lemmatize": false,
+  "bars": {
+    "delta_auroc_min": 0.05,
+    "hit_at_1_min": 0.9,
+    "hit_at_5_required": 1.0,
+    "nearmiss_median_abs_ce_top_min": 0.15,
+    "latency_p95_max_ms": 500.0,
+    "hard_reject_ce_top_auroc_min": 0.6,
+    "hard_reject_latency_p95_ms": 1000.0
+  },
+  "pooled": {
+    "auroc_new": 0.9730769230769231,
+    "auroc_old": 0.7826923076923077,
+    "delta": 0.19038461538461537,
+    "ci95": [
+      0.044391025641025705,
+      0.38849264705882347
+    ],
+    "ci_note": "парный bootstrap, один индекс ресемпла, seed 42"
+  },
+  "hard": {
+    "auroc_new": 0.9583333333333334,
+    "auroc_old": 0.5875,
+    "delta": 0.37083333333333335,
+    "ci95": [
+      0.09166666666666667,
+      0.6522493961352657
+    ],
+    "ci_note": "парный bootstrap, один индекс ресемпла, seed 42"
+  },
+  "hit_at_1": 0.9,
+  "hit_at_5": 1.0,
+  "hit_at_1_n": 18,
+  "hit_at_5_n": 20,
+  "ce_top_standalone_auroc": 0.9807692307692307,
+  "nearmiss": [
+    {
+      "pair_id": "balance-self-vs-wife",
+      "ce_top_answerable": 0.9878688454627991,
+      "ce_top_unanswerable": 0.05375364050269127,
+      "signed_delta": 0.9341152049601078,
+      "absolute_delta": 0.9341152049601078
+    },
+    {
+      "pair_id": "statement-self-vs-neighbor",
+      "ce_top_answerable": 0.028164567425847054,
+      "ce_top_unanswerable": 0.00965970940887928,
+      "signed_delta": 0.018504858016967773,
+      "absolute_delta": 0.018504858016967773
+    },
+    {
+      "pair_id": "block-self-vs-wife",
+      "ce_top_answerable": 0.6944844722747803,
+      "ce_top_unanswerable": 0.29320794343948364,
+      "signed_delta": 0.40127652883529663,
+      "absolute_delta": 0.40127652883529663
+    },
+    {
+      "pair_id": "cashback-tariff-vs-miles",
+      "ce_top_answerable": 0.3400197923183441,
+      "ce_top_unanswerable": 0.020152106881141663,
+      "signed_delta": 0.31986768543720245,
+      "absolute_delta": 0.31986768543720245
+    }
+  ],
+  "nearmiss_median_absolute_ce_top_delta": 0.36057210713624954,
+  "latency_gold_ms": {
+    "n": 20,
+    "median": 354.2081500054337,
+    "p95": 389.31687501608394,
+    "values": [
+      371.110400010366,
+      337.05620002001524,
+      325.0481000286527,
+      354.9529999727383,
+      353.4633000381291,
+      344.23460002290085,
+      346.2594000156969,
+      301.4114000252448,
+      330.9432999812998,
+      356.02409997954965,
+      350.6249000201933,
+      389.25900001777336,
+      390.416499983985,
+      359.1971999849193,
+      371.815099962987,
+      365.9273000084795,
+      372.4497000221163,
+      334.742599981837,
+      348.68769999593496,
+      380.5545999784954
+    ],
+    "onnx_p95": null
+  },
+  "gap01_saturated_n": 15,
+  "flags": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true,
+    "e": true
+  },
+  "failed": [],
+  "hard_reject_delta_negative": false,
+  "hard_reject_hit5": false,
+  "hard_reject_ce_top_auroc": false,
+  "hard_reject_latency_pending_onnx": false,
+  "hard_reject_latency": false,
+  "hard_reject": false,
+  "onnx_required": false,
+  "stage2": {
+    "ran": false,
+    "reason": "слепой набор собирается в отдельном чате без reports"
+  },
+  "weights_source": "fitted_this_run",
+  "weights": {
+    "w_coverage": 0.17606837606837608,
+    "w_gap": 0.19829059829059828,
+    "w_fused": 0.21367521367521367,
+    "w_ce_top": 0.21367521367521367,
+    "w_ce_margin": 0.19829059829059828,
+    "floor": 0.02,
+    "ceil": 0.98
+  },
+  "feature_auroc": {
+    "coverage": 0.8961538461538462,
+    "fused_gap": 0.9461538461538461,
+    "fused_top": 0.9807692307692307,
+    "ce_top": 0.9807692307692307,
+    "ce_margin": 0.9461538461538461
+  },
+  "baseline_h79_per_query_sha256": "c6f75aead976750feddad9c31334c0cc8b245f6d7a008869f088e41352646771",
+  "model_name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "model_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+  "backend": "transformers_torch_fp32_cpu",
+  "num_threads": 4,
+  "max_length": 256,
+  "batch_size": 20,
+  "n_rows": 44
+}

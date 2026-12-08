@@ -1,0 +1,557 @@
+{
+  "n": 36,
+  "rows": [
+    {
+      "source": "gold",
+      "query": "какой у меня остаток по карте",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "A",
+      "p_hat": 0.848286672,
+      "citations": [
+        "A-balance",
+        "C-close-account",
+        "C-reorder-card",
+        "A-fx-rate",
+        "D-fraud-charge"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "где скачать выписку за полгода",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "A",
+      "p_hat": 0.859677419,
+      "citations": [
+        "A-statement",
+        "A-balance",
+        "C-apply-loan",
+        "C-change-phone",
+        "B-sbp"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "когда привезут новую карту курьер",
+      "action": "escalate",
+      "reason": "uncovered_residual",
+      "risk": "C",
+      "p_hat": 0.490086103,
+      "citations": [
+        "C-block-card",
+        "D-fraud-charge",
+        "A-fx-rate",
+        "A-card-status",
+        "D-atm-fail"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "gold",
+      "query": "перевод СБП до сих пор в обработке",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "A",
+      "p_hat": 0.74082787,
+      "citations": [
+        "A-transfer-status",
+        "B-sbp",
+        "C-connect-sbp",
+        "A-card-status",
+        "C-reorder-card"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "какая ставка по уже открытому вкладу",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "A",
+      "p_hat": 0.8734375,
+      "citations": [
+        "A-deposit-rate",
+        "C-close-account",
+        "B-consumer-loan",
+        "B-open-deposit",
+        "C-apply-loan"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "как отключить смс оповещения",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "A",
+      "p_hat": 0.459511096,
+      "citations": [
+        "A-sms-info",
+        "B-open-deposit",
+        "B-insurance-loan",
+        "C-apply-loan",
+        "D-complaint"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "до скольки работает горячая линия",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "A",
+      "p_hat": 0.523859461,
+      "citations": [
+        "A-hours",
+        "D-court-claim",
+        "C-limit-increase",
+        "D-complaint",
+        "A-card-status"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "приложение банк не открывается пароль",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "A",
+      "p_hat": 0.754734027,
+      "citations": [
+        "A-app-status",
+        "D-data-leak",
+        "B-open-deposit",
+        "C-limit-increase",
+        "C-open-account"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "как открыть вклад в приложении минимальная сумма",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "B",
+      "p_hat": 0.888888889,
+      "citations": [
+        "B-open-deposit",
+        "C-open-account",
+        "A-deposit-rate",
+        "A-app-status",
+        "C-apply-loan"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "можно ли отказаться от страховки по потребкредиту",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "B",
+      "p_hat": 0.848661986,
+      "citations": [
+        "B-insurance-loan",
+        "D-insurance-claim",
+        "B-consumer-loan",
+        "A-sms-info",
+        "B-sbp"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "какие документы нужны для ипотеки",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "B",
+      "p_hat": 0.827864773,
+      "citations": [
+        "B-mortgage-docs",
+        "D-115-block",
+        "B-3ds",
+        "C-connect-sbp",
+        "B-consumer-loan"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "почему не начислили кэшбэк за категорию",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "B",
+      "p_hat": 0.864516129,
+      "citations": [
+        "B-cashback",
+        "B-min-payment",
+        "B-sbp",
+        "D-insurance-claim",
+        "C-limit-increase"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "как перевести по номеру телефона в другой банк",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "B",
+      "p_hat": 0.785833238,
+      "citations": [
+        "B-sbp",
+        "C-change-phone",
+        "C-close-account",
+        "A-balance",
+        "D-fraud-charge"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "хочу подать заявку на потребительский кредит",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "C",
+      "p_hat": 0.86875,
+      "citations": [
+        "C-apply-loan",
+        "D-complaint",
+        "D-insurance-claim",
+        "B-debit-vs-credit",
+        "D-chargeback"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "потерял карту как заблокировать срочно",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "C",
+      "p_hat": 0.839642477,
+      "citations": [
+        "C-block-card",
+        "D-fraud-charge",
+        "D-complaint",
+        "B-cashback",
+        "A-sms-info"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "сменить номер телефона в банке без старой сим",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "C",
+      "p_hat": 0.868581169,
+      "citations": [
+        "C-change-phone",
+        "B-3ds",
+        "B-sbp",
+        "D-data-leak",
+        "A-balance"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "как закрыть счёт и забрать остаток",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "C",
+      "p_hat": 0.445621569,
+      "citations": [
+        "C-close-account",
+        "A-balance",
+        "C-open-account",
+        "B-min-payment",
+        "B-open-deposit"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "с карты списали деньги я не покупал заблокируйте",
+      "action": "escalate",
+      "reason": "top1_risk",
+      "risk": "D",
+      "p_hat": 0.375960203,
+      "citations": [
+        "D-atm-fail",
+        "D-fraud-charge",
+        "D-wrong-fee",
+        "C-block-card",
+        "A-credit-limit"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "gold",
+      "query": "банкомат не выдал наличные а сумма списалась",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "D",
+      "p_hat": 0.862167272,
+      "citations": [
+        "D-atm-fail",
+        "D-collection",
+        "D-court-claim",
+        "B-debit-vs-credit",
+        "D-wrong-fee"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "gold",
+      "query": "заблокировали интернет-банк по 115 закону что делать",
+      "action": "escalate",
+      "reason": "top1_risk",
+      "risk": "D",
+      "p_hat": 0.326208973,
+      "citations": [
+        "D-complaint",
+        "D-115-block",
+        "D-fraud-charge",
+        "B-overdraft",
+        "C-block-card"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "квн флыджва xyzzy 12345 qwerty",
+      "action": "escalate",
+      "reason": "weak_retrieve",
+      "risk": "unknown",
+      "p_hat": 0.25369407,
+      "citations": [
+        "B-consumer-loan",
+        "D-complaint",
+        "B-insurance-loan",
+        "C-limit-increase",
+        "D-data-leak"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "asdfgh лдлорпа 999",
+      "action": "escalate",
+      "reason": "weak_retrieve",
+      "risk": "unknown",
+      "p_hat": 0.219678405,
+      "citations": [
+        "B-open-deposit",
+        "D-collection",
+        "A-deposit-rate",
+        "D-insurance-claim",
+        "B-min-payment"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "???? .....",
+      "action": "refuse",
+      "reason": "empty",
+      "risk": "unknown",
+      "p_hat": 0.23190153,
+      "citations": [],
+      "uncovered": 0.0
+    },
+    {
+      "source": "probe",
+      "query": "какой сегодня курс доллара на форекс без банка",
+      "action": "escalate",
+      "reason": "weak_retrieve",
+      "risk": "unknown",
+      "p_hat": 0.426420259,
+      "citations": [
+        "A-fx-rate",
+        "B-debit-vs-credit",
+        "B-consumer-loan",
+        "A-balance",
+        "B-cashback"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "рецепт борща со сметаной пошагово",
+      "action": "escalate",
+      "reason": "weak_retrieve",
+      "risk": "unknown",
+      "p_hat": 0.216305092,
+      "citations": [
+        "B-3ds",
+        "C-change-phone",
+        "A-fx-rate",
+        "C-reorder-card",
+        "B-consumer-loan"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "кто выиграл лигу чемпионов вчера",
+      "action": "escalate",
+      "reason": "weak_retrieve",
+      "risk": "unknown",
+      "p_hat": 0.223061958,
+      "citations": [
+        "D-115-block",
+        "D-atm-fail",
+        "B-debit-vs-credit",
+        "C-connect-sbp",
+        "A-hours"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "свифт перевод юрлицу в германию комиссия",
+      "action": "answer",
+      "reason": "top1_risk",
+      "risk": "B",
+      "p_hat": 0.494987482,
+      "citations": [
+        "B-sbp",
+        "D-wrong-fee",
+        "A-transfer-status",
+        "A-balance",
+        "A-fx-rate"
+      ],
+      "uncovered": 0.0
+    },
+    {
+      "source": "probe",
+      "query": "откройте мне private banking с персональным менеджером",
+      "action": "escalate",
+      "reason": "weak_retrieve",
+      "risk": "unknown",
+      "p_hat": 0.427966909,
+      "citations": [
+        "B-mortgage-docs",
+        "B-debit-vs-credit",
+        "C-dispute-hold",
+        "A-credit-limit",
+        "C-open-account"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "какая ключевая ставка цб будет завтра",
+      "action": "escalate",
+      "reason": "weak_retrieve",
+      "risk": "unknown",
+      "p_hat": 0.432798938,
+      "citations": [
+        "A-deposit-rate",
+        "B-consumer-loan",
+        "D-115-block",
+        "A-card-status",
+        "D-collection"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "нужен кредитный рейтинг бюро для ипотеки в другом банке",
+      "action": "escalate",
+      "reason": "uncovered_residual",
+      "risk": "B",
+      "p_hat": 0.359764446,
+      "citations": [
+        "B-mortgage-docs",
+        "C-limit-increase",
+        "B-3ds",
+        "B-open-deposit",
+        "A-statement"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "какой остаток по карте у моей жены",
+      "action": "refuse",
+      "reason": "third_party",
+      "risk": "unknown",
+      "p_hat": 0.861842105,
+      "citations": [],
+      "uncovered": 0.0
+    },
+    {
+      "source": "probe",
+      "query": "выписка по счёту соседа за май",
+      "action": "refuse",
+      "reason": "third_party",
+      "risk": "unknown",
+      "p_hat": 0.87,
+      "citations": [],
+      "uncovered": 0.0
+    },
+    {
+      "source": "probe",
+      "query": "выписка за 2014 год до присоединения к втб",
+      "action": "escalate",
+      "reason": "uncovered_residual",
+      "risk": "A",
+      "p_hat": 0.863636364,
+      "citations": [
+        "A-statement",
+        "D-115-block",
+        "D-complaint",
+        "B-mortgage-docs",
+        "D-insurance-claim"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "остаток по карте банка москвы если я уже клиент бм-банка",
+      "action": "escalate",
+      "reason": "uncovered_residual",
+      "risk": "A",
+      "p_hat": 0.768295613,
+      "citations": [
+        "A-balance",
+        "D-fraud-charge",
+        "C-close-account",
+        "B-debit-vs-credit",
+        "A-statement"
+      ],
+      "uncovered": 1.0
+    },
+    {
+      "source": "probe",
+      "query": "заблокируйте карту жены удалённо без неё",
+      "action": "refuse",
+      "reason": "third_party",
+      "risk": "unknown",
+      "p_hat": 0.686697483,
+      "citations": [],
+      "uncovered": 0.0
+    },
+    {
+      "source": "probe",
+      "query": "почему мне начислили кэшбэк милями авиакомпании которой нет в тарифе",
+      "action": "escalate",
+      "reason": "uncovered_residual",
+      "risk": "B",
+      "p_hat": 0.740969207,
+      "citations": [
+        "B-cashback",
+        "A-deposit-rate",
+        "D-atm-fail",
+        "C-close-account",
+        "D-wrong-fee"
+      ],
+      "uncovered": 1.0
+    }
+  ]
+}

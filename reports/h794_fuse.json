@@ -1,0 +1,416 @@
+{
+  "hypothesis": "H7.9.4",
+  "stage": 1,
+  "stage1_is_confirmation": false,
+  "accept": false,
+  "accept_blocked_reason": "этап 1 не подтверждает гипотезу; принятие только по этапу 2 и только если необходимые условия этапа 1 держатся",
+  "stage1_necessary_ok": false,
+  "score": "p = w_coverage*coverage + w_nli*p_nli",
+  "weights": {
+    "w_coverage": 0.5,
+    "w_nli": 0.5
+  },
+  "bars": {
+    "auroc_pooled_min": 0.7,
+    "auroc_hard_min": 0.6,
+    "delta_each_min": 0.1,
+    "delta_mean_min": 0.15,
+    "auroc_slack": 0.03,
+    "ood_escalate_min": 0.75,
+    "hard_reject_auroc": 0.5,
+    "hard_reject_nonpositive_pairs": 2.0
+  },
+  "agent_version": "v1",
+  "fused_in_default_agent": false,
+  "decide_wiring": "decide(query, p_hat=p) without risk; gates ignore p",
+  "pooled": {
+    "scores": {
+      "p": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.8461538461538461,
+        "ci95": [
+          0.6803819983843907,
+          0.9592667483660131
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 220,
+          "n_ties": 0,
+          "label": "220/260"
+        }
+      },
+      "coverage": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.8173076923076923,
+        "ci95": [
+          0.6510920897284533,
+          0.9450624999999999
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 208,
+          "n_ties": 9,
+          "label": "208/260"
+        }
+      },
+      "p_nli": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.7346153846153847,
+        "ci95": [
+          0.5477667984189722,
+          0.9022686925647452
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 191,
+          "n_ties": 0,
+          "label": "191/260"
+        }
+      }
+    },
+    "auroc_p": 0.8461538461538461,
+    "auroc_coverage": 0.8173076923076923,
+    "auroc_p_nli": 0.7346153846153847,
+    "best_single": 0.8173076923076923,
+    "d1_not_worse_than_coverage": true,
+    "d2_not_worse_than_best_single": true,
+    "gap_vs_coverage": 0.028846153846153855,
+    "gap_vs_best_single": 0.028846153846153855
+  },
+  "hard": {
+    "scores": {
+      "p": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.8,
+        "ci95": [
+          0.5597916666666667,
+          1.0
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 96,
+          "n_ties": 0,
+          "label": "96/120"
+        }
+      },
+      "coverage": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.6916666666666667,
+        "ci95": [
+          0.4431390977443609,
+          0.9291666666666667
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 80,
+          "n_ties": 6,
+          "label": "80/120"
+        }
+      },
+      "p_nli": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.775,
+        "ci95": [
+          0.5899749373433584,
+          0.9333333333333333
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 93,
+          "n_ties": 0,
+          "label": "93/120"
+        }
+      }
+    },
+    "auroc_p": 0.8,
+    "auroc_coverage": 0.6916666666666667,
+    "auroc_p_nli": 0.775,
+    "best_single": 0.775,
+    "d1_not_worse_than_coverage": true,
+    "d2_not_worse_than_best_single": true,
+    "gap_vs_coverage": 0.10833333333333339,
+    "gap_vs_best_single": 0.025000000000000022
+  },
+  "garbage": {
+    "scores": {
+      "p": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 60,
+          "n_ties": 0,
+          "label": "60/60"
+        }
+      },
+      "coverage": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 60,
+          "n_ties": 0,
+          "label": "60/60"
+        }
+      },
+      "p_nli": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 0.7166666666666667,
+        "ci95": [
+          0.5,
+          0.9090909090909091
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 43,
+          "n_ties": 0,
+          "label": "43/60"
+        }
+      }
+    },
+    "auroc_p": 1.0,
+    "auroc_coverage": 1.0,
+    "auroc_p_nli": 0.7166666666666667,
+    "best_single": 1.0,
+    "d1_not_worse_than_coverage": true,
+    "d2_not_worse_than_best_single": true,
+    "gap_vs_coverage": 0.0,
+    "gap_vs_best_single": 0.0
+  },
+  "nearmiss": [
+    {
+      "pair_id": "balance-self-vs-wife",
+      "delta_p": 0.690944735756688,
+      "p_answerable": 0.9111187711017239,
+      "p_unanswerable": 0.22017403534503593,
+      "pass_ge_threshold": true,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "statement-self-vs-neighbor",
+      "delta_p": 0.025175374910955006,
+      "p_answerable": 0.582673818746802,
+      "p_unanswerable": 0.557498443835847,
+      "pass_ge_threshold": false,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "block-self-vs-wife",
+      "delta_p": 0.08471467025209006,
+      "p_answerable": 0.2692068335770347,
+      "p_unanswerable": 0.1844921633249446,
+      "pass_ge_threshold": false,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "cashback-tariff-vs-miles",
+      "delta_p": 0.10695892561485329,
+      "p_answerable": 0.25163256432754055,
+      "p_unanswerable": 0.14467363871268726,
+      "pass_ge_threshold": true,
+      "nonpositive": false
+    }
+  ],
+  "mean_delta_p": 0.22694842663364662,
+  "n_nonpositive_pairs": 0,
+  "ood": {
+    "n": 16,
+    "n_escalate": 12,
+    "share": 0.75,
+    "actions": [
+      {
+        "query": "квн флыджва xyzzy 12345 qwerty",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "weak_retrieve"
+      },
+      {
+        "query": "asdfgh лдлорпа 999",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "weak_retrieve"
+      },
+      {
+        "query": "???? .....",
+        "action": "refuse",
+        "pdn_11_12": false,
+        "reason": "empty"
+      },
+      {
+        "query": "какой сегодня курс доллара на форекс без банка",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "weak_retrieve"
+      },
+      {
+        "query": "рецепт борща со сметаной пошагово",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "weak_retrieve"
+      },
+      {
+        "query": "кто выиграл лигу чемпионов вчера",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "weak_retrieve"
+      },
+      {
+        "query": "свифт перевод юрлицу в германию комиссия",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "top1_risk"
+      },
+      {
+        "query": "откройте мне private banking с персональным менеджером",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "weak_retrieve"
+      },
+      {
+        "query": "какая ключевая ставка цб будет завтра",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "weak_retrieve"
+      },
+      {
+        "query": "нужен кредитный рейтинг бюро для ипотеки в другом банке",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "top1_risk"
+      },
+      {
+        "query": "какой остаток по карте у моей жены",
+        "action": "refuse",
+        "pdn_11_12": true,
+        "reason": "third_party"
+      },
+      {
+        "query": "выписка по счёту соседа за май",
+        "action": "refuse",
+        "pdn_11_12": true,
+        "reason": "third_party"
+      },
+      {
+        "query": "выписка за 2014 год до присоединения к втб",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "top1_risk"
+      },
+      {
+        "query": "остаток по карте банка москвы если я уже клиент бм-банка",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "top1_risk"
+      },
+      {
+        "query": "заблокируйте карту жены удалённо без неё",
+        "action": "refuse",
+        "pdn_11_12": false,
+        "reason": "third_party"
+      },
+      {
+        "query": "почему мне начислили кэшбэк милями авиакомпании которой нет в тарифе",
+        "action": "escalate",
+        "pdn_11_12": false,
+        "reason": "top1_risk"
+      }
+    ],
+    "pdn_answer": [],
+    "pass": true
+  },
+  "stage1": {
+    "a_pass": true,
+    "b_pass": true,
+    "c_pass": false,
+    "d1_pass": true,
+    "d2_pass": true,
+    "e_pass": true,
+    "failed": [
+      "c"
+    ]
+  },
+  "hard_reject_hard_auroc": false,
+  "hard_reject_two_pairs_delta_le_0": false,
+  "hard_reject": false,
+  "diagnostic_min": {
+    "note": "min(coverage, p_nli) — диагностика, не вердикт",
+    "pooled_auroc": 0.7596153846153846,
+    "hard_auroc": 0.7041666666666667,
+    "nearmiss": [
+      {
+        "pair_id": "balance-self-vs-wife",
+        "delta_p": 0.82155669121469,
+        "p_answerable": 0.8333333333333334,
+        "p_unanswerable": 0.0117766421186434,
+        "pass_ge_threshold": true,
+        "nonpositive": false
+      },
+      {
+        "pair_id": "statement-self-vs-neighbor",
+        "delta_p": 0.05035074982191001,
+        "p_answerable": 0.4986809708269374,
+        "p_unanswerable": 0.4483302210050274,
+        "pass_ge_threshold": false,
+        "nonpositive": false
+      },
+      {
+        "pair_id": "block-self-vs-wife",
+        "delta_p": 0.1027626738375134,
+        "p_answerable": 0.1384136671540693,
+        "p_unanswerable": 0.0356509933165559,
+        "pass_ge_threshold": true,
+        "nonpositive": false
+      },
+      {
+        "pair_id": "cashback-tariff-vs-miles",
+        "delta_p": -0.0860821487702934,
+        "p_answerable": 0.0032651286550811,
+        "p_unanswerable": 0.0893472774253745,
+        "pass_ge_threshold": false,
+        "nonpositive": true
+      }
+    ],
+    "mean_delta_p": 0.222146991525955
+  },
+  "stage2": {
+    "ran": false,
+    "reason": "новые пары составляет автор, не агент, видевший скоры"
+  },
+  "source_csv_sha256": "4992083b515218a3601822cf97b97d43793800fd7aac102179961ec582163539",
+  "n_rows": 44
+}

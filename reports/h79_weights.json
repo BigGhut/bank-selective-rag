@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "pool": "20 gold + 13 non-garbage probes",
+  "rule": "w_i ∝ max(AUROC_i - 0.5, 0); L1; agree only if AUROC > 0.70 else 0",
+  "feature_auroc": {
+    "coverage": 0.8173076923076923,
+    "fused_gap": 0.675,
+    "fused_top": 0.6230769230769231,
+    "agree": 0.6192307692307693
+  },
+  "raw_max_auroc_minus_half": {
+    "coverage": 0.3173076923076923,
+    "fused_gap": 0.17500000000000004,
+    "fused_top": 0.12307692307692308,
+    "agree": 0.0
+  },
+  "agree_included": false,
+  "weights": {
+    "w_coverage": 0.5156249999999999,
+    "w_gap": 0.28437500000000004,
+    "w_fused": 0.2,
+    "w_agree": 0.0,
+    "floor": 0.02,
+    "ceil": 0.98
+  },
+  "frozen": true,
+  "weights_source": "fitted_this_run"
+}

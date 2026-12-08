@@ -1,0 +1,246 @@
+{
+  "source": [
+    "reports/h79_per_query.csv",
+    "reports/h793_per_query.csv"
+  ],
+  "alpha": 0.05,
+  "n_boot": 10000,
+  "seed": 42,
+  "rows": [
+    {
+      "subset": "pooled_20_13",
+      "scorer": "v0",
+      "n_pos": 20,
+      "n_neg": 13,
+      "auroc": 0.7,
+      "delong_ci95": [
+        0.5056958391418702,
+        0.8943041608581297
+      ],
+      "delong_halfwidth": 0.19430416085812974,
+      "bootstrap_ci95": [
+        0.5,
+        0.87889423076923
+      ],
+      "bootstrap_halfwidth": 0.189447115384615,
+      "n_for_halfwidth_0_05": 431,
+      "n_search_reached": true
+    },
+    {
+      "subset": "pooled_20_13",
+      "scorer": "v1",
+      "n_pos": 20,
+      "n_neg": 13,
+      "auroc": 0.6923076923076923,
+      "delong_ci95": [
+        0.4968741700516349,
+        0.8877412145637497
+      ],
+      "delong_halfwidth": 0.19543352225605737,
+      "bootstrap_ci95": [
+        0.48846153846153845,
+        0.8730769230769231
+      ],
+      "bootstrap_halfwidth": 0.19230769230769232,
+      "n_for_halfwidth_0_05": 442,
+      "n_search_reached": true
+    },
+    {
+      "subset": "pooled_20_13",
+      "scorer": "nli",
+      "n_pos": 20,
+      "n_neg": 13,
+      "auroc": 0.7346153846153846,
+      "delong_ci95": [
+        0.5570228659114924,
+        0.9122079033192767
+      ],
+      "delong_halfwidth": 0.17759251870389214,
+      "bootstrap_ci95": [
+        0.5537500000000001,
+        0.8923076923076924
+      ],
+      "bootstrap_halfwidth": 0.16927884615384614,
+      "n_for_halfwidth_0_05": 395,
+      "n_search_reached": true
+    },
+    {
+      "subset": "hard",
+      "scorer": "v0",
+      "n_pos": 20,
+      "n_neg": 6,
+      "auroc": 0.4416666666666666,
+      "delong_ci95": [
+        0.18520820631739165,
+        0.6981251270159415
+      ],
+      "delong_halfwidth": 0.25645846034927494,
+      "bootstrap_ci95": [
+        0.20833333333333334,
+        0.6916666666666667
+      ],
+      "bootstrap_halfwidth": 0.24166666666666664,
+      "n_for_halfwidth_0_05": 709,
+      "n_search_reached": true
+    },
+    {
+      "subset": "hard",
+      "scorer": "v1",
+      "n_pos": 20,
+      "n_neg": 6,
+      "auroc": 0.4333333333333333,
+      "delong_ci95": [
+        0.18063622483733155,
+        0.686030441829335
+      ],
+      "delong_halfwidth": 0.25269710849600174,
+      "bootstrap_ci95": [
+        0.2,
+        0.6833333333333333
+      ],
+      "bootstrap_halfwidth": 0.24166666666666667,
+      "n_for_halfwidth_0_05": 709,
+      "n_search_reached": true
+    },
+    {
+      "subset": "hard",
+      "scorer": "nli",
+      "n_pos": 20,
+      "n_neg": 6,
+      "auroc": 0.775,
+      "delong_ci95": [
+        0.5939431806398062,
+        0.9560568193601938
+      ],
+      "delong_halfwidth": 0.1810568193601938,
+      "bootstrap_ci95": [
+        0.575,
+        0.9333333333333333
+      ],
+      "bootstrap_halfwidth": 0.1791666666666667,
+      "n_for_halfwidth_0_05": 461,
+      "n_search_reached": true
+    }
+  ],
+  "delta_v1_minus_v0": [
+    {
+      "subset": "pooled_20_13",
+      "contrast": "v1-v0",
+      "delta": -0.007692307692307665,
+      "delong_ci95": [
+        -0.049264146839103205,
+        0.033879531454487875
+      ],
+      "bootstrap_ci95": [
+        -0.05384615384615388,
+        0.03846153846153855
+      ],
+      "n_pos": 20,
+      "n_neg": 13,
+      "covers_zero_delong": true
+    },
+    {
+      "subset": "hard",
+      "contrast": "v1-v0",
+      "delta": -0.008333333333333304,
+      "delong_ci95": [
+        -0.09472712416690139,
+        0.07806045750023478
+      ],
+      "bootstrap_ci95": [
+        -0.09583333333333333,
+        0.08333333333333337
+      ],
+      "n_pos": 20,
+      "n_neg": 6,
+      "covers_zero_delong": true
+    }
+  ],
+  "sample_size": [
+    {
+      "auroc": 0.7,
+      "n_pos_obs": 20,
+      "n_neg_obs": 13,
+      "class_balance_pos": 0.6060606060606061,
+      "halfwidth_target": 0.05,
+      "n_sim": 40,
+      "n_required": 431,
+      "halfwidth_at_required": 0.049808655949937684,
+      "reached": true,
+      "halfwidth_at_nmax": 0.016344402684485178,
+      "subset": "pooled_20_13",
+      "scorer": "v0"
+    },
+    {
+      "auroc": 0.6923076923076923,
+      "n_pos_obs": 20,
+      "n_neg_obs": 13,
+      "class_balance_pos": 0.6060606060606061,
+      "halfwidth_target": 0.05,
+      "n_sim": 40,
+      "n_required": 442,
+      "halfwidth_at_required": 0.04994756473801981,
+      "reached": true,
+      "halfwidth_at_nmax": 0.0164962657023566,
+      "subset": "pooled_20_13",
+      "scorer": "v1"
+    },
+    {
+      "auroc": 0.7346153846153846,
+      "n_pos_obs": 20,
+      "n_neg_obs": 13,
+      "class_balance_pos": 0.6060606060606061,
+      "halfwidth_target": 0.05,
+      "n_sim": 40,
+      "n_required": 395,
+      "halfwidth_at_required": 0.04986448289503857,
+      "reached": true,
+      "halfwidth_at_nmax": 0.015574814167867813,
+      "subset": "pooled_20_13",
+      "scorer": "nli"
+    },
+    {
+      "auroc": 0.4416666666666666,
+      "n_pos_obs": 20,
+      "n_neg_obs": 6,
+      "class_balance_pos": 0.7692307692307693,
+      "halfwidth_target": 0.05,
+      "n_sim": 40,
+      "n_required": 709,
+      "halfwidth_at_required": 0.04994979429437364,
+      "reached": true,
+      "halfwidth_at_nmax": 0.02104846831693561,
+      "subset": "hard",
+      "scorer": "v0"
+    },
+    {
+      "auroc": 0.4333333333333333,
+      "n_pos_obs": 20,
+      "n_neg_obs": 6,
+      "class_balance_pos": 0.7692307692307693,
+      "halfwidth_target": 0.05,
+      "n_sim": 40,
+      "n_required": 709,
+      "halfwidth_at_required": 0.049819223671684135,
+      "reached": true,
+      "halfwidth_at_nmax": 0.020992384661087632,
+      "subset": "hard",
+      "scorer": "v1"
+    },
+    {
+      "auroc": 0.775,
+      "n_pos_obs": 20,
+      "n_neg_obs": 6,
+      "class_balance_pos": 0.7692307692307693,
+      "halfwidth_target": 0.05,
+      "n_sim": 40,
+      "n_required": 461,
+      "halfwidth_at_required": 0.04937157663585072,
+      "reached": true,
+      "halfwidth_at_nmax": 0.016810819410354956,
+      "subset": "hard",
+      "scorer": "nli"
+    }
+  ],
+  "sample_size_line": "Оценка n, при котором полуширина CI ≤ 0.05 для v1 на 20+13 (AUROC 0.692, баланс 20:13): n ≈ 442 (симуляция бинормали, 40 повторов, полуширина на этом n 0.050)."
+}

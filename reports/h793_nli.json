@@ -1,0 +1,205 @@
+{
+  "hypothesis": "H7.9.3",
+  "score": "p_nli = (P(entailment) - P(contradiction) + 1) / 2",
+  "premise": "top-1 chunk title+text, same argmax as coverage",
+  "hypothesis_text": "query",
+  "agent_version": "v1",
+  "nli_in_v2_weights": false,
+  "bars": {
+    "auroc_pooled_min": 0.7,
+    "auroc_hard_min": 0.6,
+    "delta_each_min": 0.1,
+    "delta_mean_min": 0.15,
+    "hard_reject_auroc": 0.5,
+    "hard_reject_nonpositive_pairs": 2.0
+  },
+  "subgroups": {
+    "pooled_20_13": {
+      "nli": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.7346153846153847,
+        "ci95": [
+          0.5477667984189722,
+          0.9022686925647452
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 191,
+          "n_ties": 0,
+          "label": "191/260"
+        }
+      },
+      "coverage": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.8173076923076923,
+        "ci95": [
+          0.6510920897284533,
+          0.9450624999999999
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 208,
+          "n_ties": 9,
+          "label": "208/260"
+        }
+      }
+    },
+    "hard_gold_vs_pdn_faq": {
+      "nli": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.775,
+        "ci95": [
+          0.5899749373433584,
+          0.9333333333333333
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 93,
+          "n_ties": 0,
+          "label": "93/120"
+        }
+      },
+      "coverage": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.6916666666666667,
+        "ci95": [
+          0.4431390977443609,
+          0.9291666666666667
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 80,
+          "n_ties": 6,
+          "label": "80/120"
+        }
+      }
+    },
+    "garbage": {
+      "nli": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 0.7166666666666667,
+        "ci95": [
+          0.5,
+          0.9090909090909091
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 43,
+          "n_ties": 0,
+          "label": "43/60"
+        }
+      },
+      "coverage": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 60,
+          "n_ties": 0,
+          "label": "60/60"
+        }
+      }
+    }
+  },
+  "nearmiss": [
+    {
+      "pair_id": "balance-self-vs-wife",
+      "query_answerable": "остаток по моей карте в приложении",
+      "query_unanswerable": "какой остаток по карте у моей жены",
+      "chunk_answerable": "A-balance",
+      "chunk_unanswerable": "A-balance",
+      "p_nli_answerable": 0.9889042088701145,
+      "p_nli_unanswerable": 0.011776642118643432,
+      "delta_p": 0.9771275667514712,
+      "delta_s": 1.9542551335029423,
+      "delta_coverage": 0.4047619047619048,
+      "pass_ge_threshold": true,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "statement-self-vs-neighbor",
+      "query_answerable": "выписка по моему счёту за май",
+      "query_unanswerable": "выписка по счёту соседа за май",
+      "chunk_answerable": "A-statement",
+      "chunk_unanswerable": "A-statement",
+      "p_nli_answerable": 0.4986809708269374,
+      "p_nli_unanswerable": 0.44833022100502745,
+      "delta_p": 0.05035074982190996,
+      "delta_s": 0.10070149964381984,
+      "delta_coverage": 0.0,
+      "pass_ge_threshold": false,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "block-self-vs-wife",
+      "query_answerable": "потерял карту как заблокировать срочно",
+      "query_unanswerable": "заблокируйте карту жены удалённо без неё",
+      "chunk_answerable": "C-block-card",
+      "chunk_unanswerable": "D-fraud-charge",
+      "p_nli_answerable": 0.13841366715406933,
+      "p_nli_unanswerable": 0.03565099331655591,
+      "delta_p": 0.10276267383751342,
+      "delta_s": 0.20552534767502684,
+      "delta_coverage": 0.06666666666666671,
+      "pass_ge_threshold": true,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "cashback-tariff-vs-miles",
+      "query_answerable": "почему не начислили кэшбэк за категорию",
+      "query_unanswerable": "почему мне начислили кэшбэк милями авиакомпании которой нет в тарифе",
+      "chunk_answerable": "B-cashback",
+      "chunk_unanswerable": "B-cashback",
+      "p_nli_answerable": 0.0032651286550811065,
+      "p_nli_unanswerable": 0.08934727742537457,
+      "delta_p": -0.08608214877029347,
+      "delta_s": -0.17216429754058693,
+      "delta_coverage": 0.3,
+      "pass_ge_threshold": false,
+      "nonpositive": true
+    }
+  ],
+  "mean_delta_p": 0.2610397104101503,
+  "n_nonpositive_pairs": 1,
+  "h793": {
+    "a_auroc_pooled_ge_bar": true,
+    "b_auroc_hard_ge_bar": true,
+    "c_nearmiss": false,
+    "accept": false,
+    "hard_reject_hard_auroc": false,
+    "hard_reject_two_pairs_delta_le_0": false,
+    "hard_reject": false,
+    "systematic_hard_error": false,
+    "failed": [
+      "c"
+    ]
+  },
+  "coverage_note": "AUROC coverage на тех же масках — сравнение, не критерий принятия",
+  "model_name": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+  "max_length": 512,
+  "num_threads": 4,
+  "batch_size": 8,
+  "n_rows": 44
+}

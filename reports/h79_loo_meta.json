@@ -1,0 +1,13 @@
+{
+  "protocol": "H7.9 LOO diagnostic",
+  "seed": 42,
+  "n_boot": 1000,
+  "input_csv": "reports/h79_per_query.csv",
+  "input_csv_sha256": "c6f75aead976750feddad9c31334c0cc8b245f6d7a008869f088e41352646771",
+  "weights_sha256": "aa2640f515d5298ca83c8941358e3299466e3707ae4419891874523e8e7b3f4c",
+  "confidence_sha256": "058f443280f37d6bee33df45baed8b242837c176f89c5f251890a53b0f9695ad",
+  "git": null,
+  "dirty": null,
+  "not_a_git_repo": true,
+  "missing_features": []
+}

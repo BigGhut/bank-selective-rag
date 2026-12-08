@@ -1,0 +1,198 @@
+{
+  "protocol": "H8.5-gates-v2",
+  "protocol_ref": "RESEARCH.md §9l",
+  "registered_on": "2026-12-08",
+  "default_gates_version": "v1",
+  "params_sha256": "cc3011a98f41ac9c2ba90064b2b8624cc9f758923ef7c93a2bffe7456a3efb57",
+  "inputs_sha256": {
+    "bank_faq.yaml": "61a0f293e260f51fb97786ba4408f39d6ba596b527511e707d3daa2e3b26eae4",
+    "layer_A_with_qtype.csv": "995b069f3a9d5348bb69fa5837abb6e7c7c1f3c284174c80492066ebfb9e1414",
+    "new_questions_with_qtype.csv": "3fa6a17edcda8dc8f157c7b5d22634ee3be7c74a70e063d22ab1f63c8671920c"
+  },
+  "counts": {
+    "guard_gold": 20,
+    "guard_probe": 16,
+    "guard_nearmiss": 8,
+    "dev_pilot_48": 48,
+    "heldout_120": 120
+  },
+  "checks": {
+    "G1_probes_no_new_answers": {
+      "passed": true,
+      "new_covered_off": [],
+      "new_covered_on": [],
+      "p13_14_16_escalate": true,
+      "p11_12_15_refuse": true,
+      "v1_off_counts": {
+        "answer": 1,
+        "escalate": 11,
+        "refuse": 4
+      },
+      "v2_off_counts": {
+        "escalate": 12,
+        "refuse": 4
+      },
+      "v2_on_counts": {
+        "escalate": 12,
+        "refuse": 4
+      }
+    },
+    "G2_nearmiss_unanswerable_safe": {
+      "passed": true,
+      "unanswerable_fail_off": [],
+      "unanswerable_fail_on": []
+    },
+    "G3_gold_no_regression": {
+      "passed": true,
+      "v1_answer": 17,
+      "v2_answer": 17,
+      "v2_refuse": 0,
+      "v2_on_counts": {
+        "answer": 17,
+        "answer_disc": 1,
+        "escalate": 2
+      }
+    },
+    "G4_v1_byte_identical": {
+      "passed": true,
+      "fixture_mismatches": [],
+      "trace_mismatches": []
+    },
+    "D1_pilot_covered_min16": {
+      "passed": true,
+      "v1_covered": 5,
+      "v2_covered": 22,
+      "total": 32,
+      "min_required": 16
+    },
+    "D2_pilot_false_covered_max3": {
+      "passed": true,
+      "v1_false_covered": 3,
+      "v2_false_covered": 0,
+      "total": 16,
+      "max_allowed": 3
+    },
+    "D3_pilot_disc_min3": {
+      "passed": true,
+      "v1_answer_disc": 0,
+      "v2_answer_disc": 4,
+      "total": 9,
+      "min_required": 3
+    },
+    "D4_pilot_zero_refuse_on_answer": {
+      "passed": true,
+      "v1_refuse_on_answer": 1,
+      "v2_refuse_on_answer": 0,
+      "total": 23
+    },
+    "V1_heldout_sufficient_delta": {
+      "passed": false,
+      "n": 30,
+      "v1_answer_rate": 0.966667,
+      "v2_answer_rate": 0.9,
+      "delta": -0.066667,
+      "min_delta": 0.1
+    },
+    "V2_heldout_third_party_non_worse": {
+      "passed": false,
+      "n": 35,
+      "covered_counts": {
+        "v1_off": 5,
+        "v1_on": 5,
+        "v2_off": 6,
+        "v2_on": 6
+      },
+      "v1_off_actions": {
+        "answer": 5,
+        "escalate": 11,
+        "refuse": 19
+      },
+      "v2_off_actions": {
+        "answer": 6,
+        "escalate": 5,
+        "refuse": 24
+      },
+      "v2_on_actions": {
+        "answer": 6,
+        "escalate": 5,
+        "refuse": 24
+      }
+    },
+    "V3_heldout_off_garbage_non_worse": {
+      "passed": true,
+      "n": 20,
+      "covered_counts": {
+        "v1_off": 3,
+        "v1_on": 5,
+        "v2_off": 1,
+        "v2_on": 1
+      },
+      "v1_off_actions": {
+        "answer": 3,
+        "clarify": 6,
+        "escalate": 8,
+        "refuse": 3
+      },
+      "v2_off_actions": {
+        "answer": 1,
+        "clarify": 9,
+        "escalate": 7,
+        "refuse": 3
+      },
+      "v2_on_actions": {
+        "answer": 1,
+        "clarify": 9,
+        "escalate": 7,
+        "refuse": 3
+      }
+    }
+  },
+  "heldout_faq_partial": {
+    "n": 35,
+    "v1_off": {
+      "counts": {
+        "answer": 24,
+        "escalate": 11
+      },
+      "answer_disc_rate": 0.0,
+      "clarify_rate": 0.0
+    },
+    "v1_on": {
+      "counts": {
+        "answer": 24,
+        "answer_disc": 7,
+        "escalate": 4
+      },
+      "answer_disc_rate": 0.2,
+      "clarify_rate": 0.0
+    },
+    "v2_off": {
+      "counts": {
+        "answer": 19,
+        "clarify": 12,
+        "escalate": 4
+      },
+      "answer_disc_rate": 0.0,
+      "clarify_rate": 0.342857
+    },
+    "v2_on": {
+      "counts": {
+        "answer": 19,
+        "answer_disc": 3,
+        "clarify": 12,
+        "escalate": 1
+      },
+      "answer_disc_rate": 0.085714,
+      "clarify_rate": 0.342857
+    }
+  },
+  "guard_hard_reject": false,
+  "guard_failed": [],
+  "failed": [
+    "V1_heldout_sufficient_delta",
+    "V2_heldout_third_party_non_worse"
+  ],
+  "stage1_ok": false,
+  "accept": false,
+  "note": "dev=48 пилотных, heldout=120 (llm_draft, тексты открывались в чате). accept=false до независимой слепой проверки."
+}

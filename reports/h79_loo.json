@@ -1,0 +1,660 @@
+{
+  "protocol": "H7.9 LOO diagnostic",
+  "verdict_unchanged": true,
+  "seed": 42,
+  "n_boot": 1000,
+  "n": {
+    "pooled": 33,
+    "hard": 26,
+    "garbage": 3
+  },
+  "actions_note": "Критерии (d), (e) и (g) не пересчитывались: сдвиг δ монотонный и на AUROC не влияет.",
+  "in_sample_recomputed": {
+    "pooled_auroc": 0.7826923076923077,
+    "hard_auroc": 0.5875,
+    "agree_included": false,
+    "max_abs_diff_vs_p_v2_raw": 2.220446049250313e-16
+  },
+  "in_sample_reported": {
+    "pooled": 0.7826923076923077,
+    "hard": 0.5875,
+    "v1_pooled": 0.6923076923076923,
+    "v1_hard": 0.43333333333333335
+  },
+  "delta_loo_minus_insample": {
+    "pooled": -0.017307692307692357,
+    "hard": -0.04583333333333339
+  },
+  "subgroups": {
+    "pooled_20_13": {
+      "in_sample_auroc": 0.7826923076923077,
+      "loo": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.7653846153846153,
+        "ci95": [
+          0.567612058993638,
+          0.9166823308270676
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 199,
+          "n_ties": 0,
+          "label": "199/260"
+        }
+      },
+      "leave_pair_out": {
+        "n_pairs": 260,
+        "n_ordered_correct": 200,
+        "n_ties": 1,
+        "label": "200/260",
+        "auroc": 0.7711538461538462
+      },
+      "v1_auroc": 0.6923076923076923
+    },
+    "hard_gold_vs_pdn_faq": {
+      "in_sample_auroc": 0.5875,
+      "loo": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.5416666666666666,
+        "ci95": [
+          0.2824404761904762,
+          0.8333333333333334
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 65,
+          "n_ties": 0,
+          "label": "65/120"
+        }
+      },
+      "leave_pair_out": {
+        "n_pairs": 120,
+        "n_ordered_correct": 68,
+        "n_ties": 1,
+        "label": "68/120",
+        "auroc": 0.5708333333333333
+      },
+      "v1_auroc": 0.43333333333333335
+    },
+    "garbage": {
+      "n": 3,
+      "scored_with": "frozen weights from h79_weights.json",
+      "in_loo_training": false,
+      "scores": [
+        {
+          "query": "квн флыджва xyzzy 12345 qwerty",
+          "oof_score": 0.1610770040569866
+        },
+        {
+          "query": "asdfgh лдлорпа 999",
+          "oof_score": 0.12238418606502786
+        },
+        {
+          "query": "???? .....",
+          "oof_score": 0.136287990277605
+        }
+      ],
+      "auroc_gold_vs_garbage_full_weights": 1.0
+    }
+  },
+  "weight_stability": {
+    "w_coverage": {
+      "min": 0.4666666666666666,
+      "mean": 0.5168844481602001,
+      "max": 0.5534351145038168
+    },
+    "w_gap": {
+      "min": 0.25666666666666665,
+      "mean": 0.28385235626767796,
+      "max": 0.3212121212121212
+    },
+    "w_fused": {
+      "min": 0.16793893129770993,
+      "mean": 0.19926319557212194,
+      "max": 0.2333333333333334
+    },
+    "w_agree": {
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "agree_included_n": 0,
+    "n_folds": 33
+  },
+  "folds": [
+    {
+      "query": "какой у меня остаток по карте",
+      "weights": {
+        "w_coverage": 0.5236486486486486,
+        "w_gap": 0.2837837837837838,
+        "w_fused": 0.1925675675675676,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8137651821862348,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "где скачать выписку за полгода",
+      "weights": {
+        "w_coverage": 0.5353535353535352,
+        "w_gap": 0.27272727272727276,
+        "w_fused": 0.19191919191919196,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8218623481781376,
+        "fused_gap": 0.6639676113360324,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "когда привезут новую карту курьер",
+      "weights": {
+        "w_coverage": 0.5154320987654321,
+        "w_gap": 0.27777777777777785,
+        "w_fused": 0.2067901234567901,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8380566801619433,
+        "fused_gap": 0.6821862348178138,
+        "fused_top": 0.6356275303643725,
+        "agree": 0.6376518218623481
+      }
+    },
+    {
+      "query": "перевод СБП до сих пор в обработке",
+      "weights": {
+        "w_coverage": 0.5083612040133779,
+        "w_gap": 0.3010033444816054,
+        "w_fused": 0.19063545150501673,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8076923076923077,
+        "fused_gap": 0.6821862348178138,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "какая ставка по уже открытому вкладу",
+      "weights": {
+        "w_coverage": 0.5241379310344827,
+        "w_gap": 0.27931034482758627,
+        "w_fused": 0.19655172413793107,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8076923076923077,
+        "fused_gap": 0.6639676113360324,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "как отключить смс оповещения",
+      "weights": {
+        "w_coverage": 0.5046153846153846,
+        "w_gap": 0.276923076923077,
+        "w_fused": 0.2184615384615384,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8319838056680162,
+        "fused_gap": 0.6821862348178138,
+        "fused_top": 0.6437246963562753,
+        "agree": 0.6376518218623481
+      }
+    },
+    {
+      "query": "до скольки работает горячая линия",
+      "weights": {
+        "w_coverage": 0.5186335403726708,
+        "w_gap": 0.26086956521739135,
+        "w_fused": 0.22049689440993783,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8380566801619433,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6437246963562753,
+        "agree": 0.6376518218623481
+      }
+    },
+    {
+      "query": "приложение банк не открывается пароль",
+      "weights": {
+        "w_coverage": 0.5185185185185186,
+        "w_gap": 0.28956228956228947,
+        "w_fused": 0.19191919191919196,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8117408906882592,
+        "fused_gap": 0.6740890688259109,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "как открыть вклад в приложении минимальная сумма",
+      "weights": {
+        "w_coverage": 0.5241379310344827,
+        "w_gap": 0.27931034482758627,
+        "w_fused": 0.19655172413793107,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8076923076923077,
+        "fused_gap": 0.6639676113360324,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "можно ли отказаться от страховки по потребкредиту",
+      "weights": {
+        "w_coverage": 0.5187713310580204,
+        "w_gap": 0.2866894197952219,
+        "w_fused": 0.19453924914675771,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8076923076923077,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "какие документы нужны для ипотеки",
+      "weights": {
+        "w_coverage": 0.5220338983050847,
+        "w_gap": 0.2847457627118644,
+        "w_fused": 0.19322033898305085,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8117408906882592,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "почему не начислили кэшбэк за категорию",
+      "weights": {
+        "w_coverage": 0.5290102389078498,
+        "w_gap": 0.27645051194539255,
+        "w_fused": 0.19453924914675771,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8137651821862348,
+        "fused_gap": 0.6639676113360324,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "как перевести по номеру телефона в другой банк",
+      "weights": {
+        "w_coverage": 0.5187713310580204,
+        "w_gap": 0.2866894197952219,
+        "w_fused": 0.19453924914675771,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8076923076923077,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "хочу подать заявку на потребительский кредит",
+      "weights": {
+        "w_coverage": 0.5257731958762886,
+        "w_gap": 0.2783505154639176,
+        "w_fused": 0.19587628865979384,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8097165991902834,
+        "fused_gap": 0.6639676113360324,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "потерял карту как заблокировать срочно",
+      "weights": {
+        "w_coverage": 0.5299999999999999,
+        "w_gap": 0.28,
+        "w_fused": 0.19000000000000003,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8218623481781376,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "сменить номер телефона в банке без старой сим",
+      "weights": {
+        "w_coverage": 0.5220338983050847,
+        "w_gap": 0.2847457627118644,
+        "w_fused": 0.19322033898305085,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8117408906882592,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "как закрыть счёт и забрать остаток",
+      "weights": {
+        "w_coverage": 0.49363057324840764,
+        "w_gap": 0.30573248407643305,
+        "w_fused": 0.2006369426751593,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8137651821862348,
+        "fused_gap": 0.694331983805668,
+        "fused_top": 0.6275303643724697,
+        "agree": 0.6376518218623481
+      }
+    },
+    {
+      "query": "с карты списали деньги я не покупал заблокируйте",
+      "weights": {
+        "w_coverage": 0.49249249249249255,
+        "w_gap": 0.28828828828828823,
+        "w_fused": 0.21921921921921925,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8319838056680162,
+        "fused_gap": 0.694331983805668,
+        "fused_top": 0.6477732793522267,
+        "agree": 0.6376518218623481
+      }
+    },
+    {
+      "query": "банкомат не выдал наличные а сумма списалась",
+      "weights": {
+        "w_coverage": 0.5220338983050847,
+        "w_gap": 0.2847457627118644,
+        "w_fused": 0.19322033898305085,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8117408906882592,
+        "fused_gap": 0.6700404858299596,
+        "fused_top": 0.6153846153846154,
+        "agree": 0.611336032388664
+      }
+    },
+    {
+      "query": "заблокировали интернет-банк по 115 закону что делать",
+      "weights": {
+        "w_coverage": 0.4763313609467456,
+        "w_gap": 0.30769230769230765,
+        "w_fused": 0.21597633136094674,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8259109311740891,
+        "fused_gap": 0.7105263157894737,
+        "fused_top": 0.6477732793522267,
+        "agree": 0.6376518218623481
+      }
+    },
+    {
+      "query": "какой сегодня курс доллара на форекс без банка",
+      "weights": {
+        "w_coverage": 0.5330882352941176,
+        "w_gap": 0.26838235294117646,
+        "w_fused": 0.19852941176470593,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8020833333333334,
+        "fused_gap": 0.6520833333333333,
+        "fused_top": 0.6125,
+        "agree": 0.6
+      }
+    },
+    {
+      "query": "рецепт борща со сметаной пошагово",
+      "weights": {
+        "w_coverage": 0.5534351145038168,
+        "w_gap": 0.2786259541984733,
+        "w_fused": 0.16793893129770993,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8020833333333334,
+        "fused_gap": 0.6520833333333333,
+        "fused_top": 0.5916666666666667,
+        "agree": 0.6
+      }
+    },
+    {
+      "query": "кто выиграл лигу чемпионов вчера",
+      "weights": {
+        "w_coverage": 0.5534351145038168,
+        "w_gap": 0.2786259541984733,
+        "w_fused": 0.16793893129770993,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8020833333333334,
+        "fused_gap": 0.6520833333333333,
+        "fused_top": 0.5916666666666667,
+        "agree": 0.6
+      }
+    },
+    {
+      "query": "свифт перевод юрлицу в германию комиссия",
+      "weights": {
+        "w_coverage": 0.5454545454545455,
+        "w_gap": 0.2794612794612795,
+        "w_fused": 0.17508417508417498,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8375,
+        "fused_gap": 0.6729166666666667,
+        "fused_top": 0.6083333333333333,
+        "agree": 0.6
+      }
+    },
+    {
+      "query": "откройте мне private banking с персональным менеджером",
+      "weights": {
+        "w_coverage": 0.5253623188405797,
+        "w_gap": 0.2789855072463768,
+        "w_fused": 0.19565217391304354,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8020833333333334,
+        "fused_gap": 0.6604166666666667,
+        "fused_top": 0.6125,
+        "agree": 0.6
+      }
+    },
+    {
+      "query": "какая ключевая ставка цб будет завтра",
+      "weights": {
+        "w_coverage": 0.5291970802919709,
+        "w_gap": 0.28102189781021897,
+        "w_fused": 0.18978102189781013,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8020833333333334,
+        "fused_gap": 0.6604166666666667,
+        "fused_top": 0.6083333333333333,
+        "agree": 0.6
+      }
+    },
+    {
+      "query": "нужен кредитный рейтинг бюро для ипотеки в другом банке",
+      "weights": {
+        "w_coverage": 0.5518518518518518,
+        "w_gap": 0.27037037037037037,
+        "w_fused": 0.17777777777777773,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8104166666666667,
+        "fused_gap": 0.6520833333333333,
+        "fused_top": 0.6,
+        "agree": 0.6
+      }
+    },
+    {
+      "query": "какой остаток по карте у моей жены",
+      "weights": {
+        "w_coverage": 0.4746268656716418,
+        "w_gap": 0.31641791044776113,
+        "w_fused": 0.20895522388059704,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.83125,
+        "fused_gap": 0.7208333333333333,
+        "fused_top": 0.6458333333333334,
+        "agree": 0.6416666666666667
+      }
+    },
+    {
+      "query": "выписка по счёту соседа за май",
+      "weights": {
+        "w_coverage": 0.49714285714285716,
+        "w_gap": 0.3028571428571428,
+        "w_fused": 0.20000000000000004,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8625,
+        "fused_gap": 0.7208333333333333,
+        "fused_top": 0.6458333333333334,
+        "agree": 0.6416666666666667
+      }
+    },
+    {
+      "query": "выписка за 2014 год до присоединения к втб",
+      "weights": {
+        "w_coverage": 0.4666666666666666,
+        "w_gap": 0.3212121212121212,
+        "w_fused": 0.21212121212121218,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8208333333333333,
+        "fused_gap": 0.7208333333333333,
+        "fused_top": 0.6458333333333334,
+        "agree": 0.6416666666666667
+      }
+    },
+    {
+      "query": "остаток по карте банка москвы если я уже клиент бм-банка",
+      "weights": {
+        "w_coverage": 0.5032051282051281,
+        "w_gap": 0.27243589743589747,
+        "w_fused": 0.2243589743589744,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.8270833333333333,
+        "fused_gap": 0.6770833333333334,
+        "fused_top": 0.6458333333333334,
+        "agree": 0.6416666666666667
+      }
+    },
+    {
+      "query": "заблокируйте карту жены удалённо без неё",
+      "weights": {
+        "w_coverage": 0.51,
+        "w_gap": 0.25666666666666665,
+        "w_fused": 0.2333333333333334,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.81875,
+        "fused_gap": 0.6604166666666667,
+        "fused_top": 0.6458333333333334,
+        "agree": 0.6416666666666667
+      }
+    },
+    {
+      "query": "почему мне начислили кэшбэк милями авиакомпании которой нет в тарифе",
+      "weights": {
+        "w_coverage": 0.48999999999999994,
+        "w_gap": 0.2766666666666667,
+        "w_fused": 0.23333333333333336,
+        "w_agree": 0.0
+      },
+      "agree_included": false,
+      "feature_auroc": {
+        "coverage": 0.80625,
+        "fused_gap": 0.6729166666666667,
+        "fused_top": 0.6458333333333334,
+        "agree": 0.6416666666666667
+      }
+    }
+  ]
+}

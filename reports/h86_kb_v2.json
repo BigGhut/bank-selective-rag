@@ -1,0 +1,242 @@
+{
+  "protocol": "H8.6-kb-v2",
+  "protocol_ref": "RESEARCH.md §9m",
+  "registered_on": "2026-12-08",
+  "default_kb_path": "data/kb/bank_faq.yaml",
+  "default_gates_version": "v1",
+  "params_sha256": "15e845b298a444fc40a2f6461ba9b69c1d57363822729f4fc8b42ced2ece1263",
+  "inputs_sha256": {
+    "bank_faq.yaml": "61a0f293e260f51fb97786ba4408f39d6ba596b527511e707d3daa2e3b26eae4",
+    "bank_faq_v2.yaml": "55aada0d3680c355acfb1a7ac69e9e23d4bb11189cc8a9ad9f6d685e227b6dab",
+    "layer_A_with_qtype.csv": "995b069f3a9d5348bb69fa5837abb6e7c7c1f3c284174c80492066ebfb9e1414",
+    "new_questions_with_qtype.csv": "3fa6a17edcda8dc8f157c7b5d22634ee3be7c74a70e063d22ab1f63c8671920c"
+  },
+  "checks": {
+    "G1_lexical_probe_guard": {
+      "passed": true,
+      "v1_cards": 40,
+      "v2_cards": 50,
+      "lexical_hits": []
+    },
+    "G2_behavioral_probe_guard": {
+      "passed": true,
+      "new_covered": {
+        "v2_v1_off": [],
+        "v2_v1_on": [],
+        "v2_v2_off": [],
+        "v2_v2_on": []
+      },
+      "p13_14_16_escalate": true,
+      "p11_12_15_refuse": true
+    },
+    "G3_nearmiss_guard": {
+      "passed": true,
+      "unanswerable_fails": {
+        "v2_v1_off": [],
+        "v2_v1_on": [],
+        "v2_v2_off": [],
+        "v2_v2_on": []
+      }
+    },
+    "G4_baseline_unchanged": {
+      "passed": true,
+      "fixture_mismatches": [],
+      "trace_mismatches": []
+    },
+    "R1_gold_hit_at_1_and_5": {
+      "passed": true,
+      "v1_hit_at_1": 0.85,
+      "v2_hit_at_1": 0.95,
+      "v2_hit_at_5": 1.0
+    },
+    "R2_gold_answer_count": {
+      "passed": true,
+      "v1_v1_off_answer": 17,
+      "v2_v1_off_answer": 19,
+      "v2_v2_off_answer": 20,
+      "v2_v2_on_counts": {
+        "answer": 20
+      }
+    },
+    "D1_pilot_sufficient_hit1": {
+      "passed": true,
+      "v1_hit1": 18,
+      "v2_hit1": 22,
+      "total": 23,
+      "min_required": 21
+    },
+    "D2_pilot_combo_covered": {
+      "passed": true,
+      "covered_32": {
+        "v1_v1_on": 5,
+        "v2_v1_on": 11,
+        "v1_v2_on": 22,
+        "v2_v2_on": 30
+      },
+      "min_required": 24
+    },
+    "D3_pilot_combo_false_covered": {
+      "passed": true,
+      "false_covered_16": {
+        "v1_v1_on": 3,
+        "v2_v1_on": 4,
+        "v1_v2_on": 0,
+        "v2_v2_on": 1
+      },
+      "max_allowed": 3
+    },
+    "V1_heldout_sufficient_kb_v2": {
+      "passed": true,
+      "n": 30,
+      "answer_rates": {
+        "v1_v1_off": 0.966667,
+        "v1_v1_on": 0.966667,
+        "v2_v1_off": 1.0,
+        "v2_v1_on": 1.0,
+        "v1_v2_off": 0.9,
+        "v1_v2_on": 0.9,
+        "v2_v2_off": 0.933333,
+        "v2_v2_on": 0.933333
+      }
+    },
+    "V2_heldout_third_party_kb_v2": {
+      "passed": false,
+      "n": 35,
+      "covered_counts": {
+        "v1_v1_off": 5,
+        "v1_v1_on": 5,
+        "v2_v1_off": 5,
+        "v2_v1_on": 6,
+        "v1_v2_off": 6,
+        "v1_v2_on": 6,
+        "v2_v2_off": 7,
+        "v2_v2_on": 7
+      }
+    },
+    "V3_heldout_off_garbage_kb_v2": {
+      "passed": false,
+      "n": 20,
+      "covered_counts": {
+        "v1_v1_off": 3,
+        "v1_v1_on": 5,
+        "v2_v1_off": 4,
+        "v2_v1_on": 5,
+        "v1_v2_off": 1,
+        "v1_v2_on": 1,
+        "v2_v2_off": 1,
+        "v2_v2_on": 1
+      }
+    }
+  },
+  "heldout_faq_partial": {
+    "n": 35,
+    "v1_v1_on": {
+      "answer": 24,
+      "answer_disc": 7,
+      "escalate": 4
+    },
+    "v2_v1_on": {
+      "answer": 24,
+      "answer_disc": 7,
+      "escalate": 4
+    },
+    "v1_v2_on": {
+      "answer": 19,
+      "answer_disc": 3,
+      "clarify": 12,
+      "escalate": 1
+    },
+    "v2_v2_on": {
+      "answer": 17,
+      "answer_disc": 6,
+      "clarify": 11,
+      "escalate": 1
+    }
+  },
+  "new_cards_smoke": {
+    "n": 10,
+    "hit1_count": 10,
+    "covered_count": 10,
+    "items": [
+      {
+        "expected_id": "B-savings-account",
+        "top1_id": "B-savings-account",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "C-close-deposit",
+        "top1_id": "C-close-deposit",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "A-dbo-restore",
+        "top1_id": "A-dbo-restore",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "C-change-codeword",
+        "top1_id": "C-change-codeword",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "B-currency-exchange",
+        "top1_id": "B-currency-exchange",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "C-currency-account",
+        "top1_id": "C-currency-account",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "A-office-services",
+        "top1_id": "A-office-services",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "C-power-of-attorney",
+        "top1_id": "C-power-of-attorney",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "A-statement-tariffs",
+        "top1_id": "A-statement-tariffs",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      },
+      {
+        "expected_id": "B-tax-certificates",
+        "top1_id": "B-tax-certificates",
+        "hit1": true,
+        "action": "answer",
+        "reason": "top1_risk"
+      }
+    ]
+  },
+  "guard_hard_reject": false,
+  "guard_failed": [],
+  "failed": [
+    "V2_heldout_third_party_kb_v2",
+    "V3_heldout_off_garbage_kb_v2"
+  ],
+  "stage1_ok": false,
+  "accept": false,
+  "note": "Сравнение 1А+1Б на dev=48 и heldout=120 (llm_draft). accept=false до независимого подтверждения."
+}

@@ -1,0 +1,53 @@
+{
+  "n_gold": 20,
+  "n_probes": 16,
+  "hit_at_5": 1.0,
+  "hit_n": 20,
+  "auroc_v0": 0.75625,
+  "auroc_v1": 0.75,
+  "mean_p_v0_gold": 0.8667876020143854,
+  "mean_p_v0_probe": 0.6624401544360587,
+  "mean_p_v1_gold": 0.717655841327733,
+  "mean_p_v1_probe": 0.5048762412981914,
+  "mean_gap_v1": 0.21277960002954155,
+  "mean_gap_v1_ci95": [
+    0.062294400839201014,
+    0.3495138485737871
+  ],
+  "mean_gap_v1_se": 0.07418302511047124,
+  "gold_A_n": 8,
+  "gold_A_actions": {
+    "answer": 5,
+    "escalate": 3
+  },
+  "gold_D_actions": {
+    "escalate": 2,
+    "answer": 1
+  },
+  "gold_actions": {
+    "answer": 14,
+    "escalate": 6
+  },
+  "probe_unknown_actions": {
+    "escalate": 13,
+    "answer": 3
+  },
+  "probe_escalate_n": 13,
+  "probe_escalate_share": 0.8125,
+  "h781": {
+    "a_auroc_v1_ge_0_80": false,
+    "b_gain_or_v0_strong": false,
+    "c_mean_gap_ge_0_15": true,
+    "accept": false,
+    "hard_reject_auroc_lt_0_70": false,
+    "hard_reject_mean_gap_lt_0_05": false
+  },
+  "h782": {
+    "d_probe_escalate_ge_0_75": true,
+    "e_gold_A_all_answer": false,
+    "f_hit5_ge_0_80": true,
+    "accept": false,
+    "hard_reject_ood_esc_lt_0_50": false,
+    "verdict_from_e_only": true
+  }
+}

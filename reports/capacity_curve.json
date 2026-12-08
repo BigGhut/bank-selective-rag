@@ -1,0 +1,381 @@
+{
+  "priority": {
+    "0_always": "эскалаций нет, priority не используется",
+    "1_accuracy": "1 − p_hat",
+    "2_profit": "e_escalate − e_answer(p_hat), без p_true",
+    "3_milp": "oracle: тот же выигрыш, это верхняя граница, не эвристика",
+    "4_conformal": "nonconformity 1 − p_hat; калибровка не получает бесконечный приоритет",
+    "5_dynamic": "−p_used, где p_used = p_exp в серой зоне и p_hat иначе",
+    "clip": "лишние escalate становятся answer; политики 0–5 refuse не выпускают"
+  },
+  "n": 2000,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "limits": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    423,
+    null
+  ],
+  "objective": "expected profit по p_hat; regret = MILP − политика. realized — отдельно, с вычетом C_exp у политики 5",
+  "scipy_check": {
+    "seed": 42,
+    "limit": 300,
+    "abs_expected_diff": 0.0
+  },
+  "summary": [
+    {
+      "policy": "0_always",
+      "limit": 100,
+      "expected_mean": 23.864631998746518,
+      "expected_min": 21.61617155707092,
+      "expected_max": 27.671264516186213,
+      "regret_mean": 6.046916884406547,
+      "n_escalate_mean": 0.0,
+      "realized_mean": 22.069166666666664,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "1_accuracy",
+      "limit": 100,
+      "expected_mean": 29.911548883153063,
+      "expected_min": 27.75799835695673,
+      "expected_max": 33.68010902996594,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 100.0,
+      "realized_mean": 27.536666666666665,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "2_profit",
+      "limit": 100,
+      "expected_mean": 29.911548883153063,
+      "expected_min": 27.75799835695673,
+      "expected_max": 33.68010902996594,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 100.0,
+      "realized_mean": 27.536666666666665,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "3_milp",
+      "limit": 100,
+      "expected_mean": 29.911548883153063,
+      "expected_min": 27.75799835695673,
+      "expected_max": 33.68010902996594,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 100.0,
+      "realized_mean": 27.536666666666665,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "4_conformal",
+      "limit": 100,
+      "expected_mean": 29.911548883153063,
+      "expected_min": 27.75799835695673,
+      "expected_max": 33.68010902996594,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 100.0,
+      "realized_mean": 27.536666666666665,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "5_dynamic",
+      "limit": 100,
+      "expected_mean": 29.665548883153065,
+      "expected_min": 27.50199835695673,
+      "expected_max": 33.41210902996594,
+      "regret_mean": 0.24599999999999986,
+      "n_escalate_mean": 100.0,
+      "realized_mean": 27.290666666666667,
+      "n_exp_calls_mean": 61.5,
+      "c_exp_per_contact_mean": 0.246
+    },
+    {
+      "policy": "0_always",
+      "limit": 200,
+      "expected_mean": 23.864631998746518,
+      "expected_min": 21.61617155707092,
+      "expected_max": 27.671264516186213,
+      "regret_mean": 10.445672854279293,
+      "n_escalate_mean": 0.0,
+      "realized_mean": 22.069166666666664,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "1_accuracy",
+      "limit": 200,
+      "expected_mean": 34.29530930341374,
+      "expected_min": 32.26901717847505,
+      "expected_max": 37.871635588892566,
+      "regret_mean": 0.014995549612075129,
+      "n_escalate_mean": 200.0,
+      "realized_mean": 31.655,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "2_profit",
+      "limit": 200,
+      "expected_mean": 34.31030485302581,
+      "expected_min": 32.31487600611209,
+      "expected_max": 37.871635588892566,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 200.0,
+      "realized_mean": 31.67833333333333,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "3_milp",
+      "limit": 200,
+      "expected_mean": 34.31030485302581,
+      "expected_min": 32.31487600611209,
+      "expected_max": 37.871635588892566,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 200.0,
+      "realized_mean": 31.67833333333333,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "4_conformal",
+      "limit": 200,
+      "expected_mean": 34.29530930341374,
+      "expected_min": 32.26901717847505,
+      "expected_max": 37.871635588892566,
+      "regret_mean": 0.014995549612075129,
+      "n_escalate_mean": 200.0,
+      "realized_mean": 31.655,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "5_dynamic",
+      "limit": 200,
+      "expected_mean": 34.06430485302581,
+      "expected_min": 32.05887600611209,
+      "expected_max": 37.603635588892566,
+      "regret_mean": 0.24600000000000102,
+      "n_escalate_mean": 200.0,
+      "realized_mean": 31.432333333333332,
+      "n_exp_calls_mean": 61.5,
+      "c_exp_per_contact_mean": 0.246
+    },
+    {
+      "policy": "0_always",
+      "limit": 300,
+      "expected_mean": 23.864631998746518,
+      "expected_min": 21.61617155707092,
+      "expected_max": 27.671264516186213,
+      "regret_mean": 13.784167326368227,
+      "n_escalate_mean": 0.0,
+      "realized_mean": 22.069166666666664,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "1_accuracy",
+      "limit": 300,
+      "expected_mean": 37.5553559094113,
+      "expected_min": 35.621324630573056,
+      "expected_max": 40.84884441012211,
+      "regret_mean": 0.09344341570345567,
+      "n_escalate_mean": 300.0,
+      "realized_mean": 34.909166666666664,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "2_profit",
+      "limit": 300,
+      "expected_mean": 37.648799325114744,
+      "expected_min": 35.7791599217759,
+      "expected_max": 41.005332317917656,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 300.0,
+      "realized_mean": 34.95666666666667,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "3_milp",
+      "limit": 300,
+      "expected_mean": 37.648799325114744,
+      "expected_min": 35.7791599217759,
+      "expected_max": 41.005332317917656,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 300.0,
+      "realized_mean": 34.95666666666667,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "4_conformal",
+      "limit": 300,
+      "expected_mean": 37.5553559094113,
+      "expected_min": 35.621324630573056,
+      "expected_max": 40.84884441012211,
+      "regret_mean": 0.09344341570345567,
+      "n_escalate_mean": 300.0,
+      "realized_mean": 34.909166666666664,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "5_dynamic",
+      "limit": 300,
+      "expected_mean": 37.40279932511475,
+      "expected_min": 35.5231599217759,
+      "expected_max": 40.737332317917655,
+      "regret_mean": 0.24599999999999986,
+      "n_escalate_mean": 300.0,
+      "realized_mean": 34.71066666666667,
+      "n_exp_calls_mean": 61.5,
+      "c_exp_per_contact_mean": 0.246
+    },
+    {
+      "policy": "0_always",
+      "limit": null,
+      "expected_mean": 23.864631998746518,
+      "expected_min": 21.61617155707092,
+      "expected_max": 27.671264516186213,
+      "regret_mean": 16.630348335262052,
+      "n_escalate_mean": 0.0,
+      "realized_mean": 22.069166666666664,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "1_accuracy",
+      "limit": null,
+      "expected_mean": 39.427467422145845,
+      "expected_min": 38.15229326242645,
+      "expected_max": 42.10980688409145,
+      "regret_mean": 1.0675129118627271,
+      "n_escalate_mean": 483.1666666666667,
+      "realized_mean": 36.74583333333333,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "2_profit",
+      "limit": null,
+      "expected_mean": 40.494980334008574,
+      "expected_min": 39.23241572314498,
+      "expected_max": 42.88694980827077,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 457.0,
+      "realized_mean": 37.49083333333333,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "3_milp",
+      "limit": null,
+      "expected_mean": 40.494980334008574,
+      "expected_min": 39.23241572314498,
+      "expected_max": 42.88694980827077,
+      "regret_mean": 0.0,
+      "n_escalate_mean": 457.0,
+      "realized_mean": 37.49083333333333,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "4_conformal",
+      "limit": null,
+      "expected_mean": -34.12020331568215,
+      "expected_min": -48.72278105158353,
+      "expected_max": -20.63527647192371,
+      "regret_mean": 74.61518364969072,
+      "n_escalate_mean": 1762.6666666666667,
+      "realized_mean": -34.76666666666667,
+      "n_exp_calls_mean": 0.0,
+      "c_exp_per_contact_mean": 0.0
+    },
+    {
+      "policy": "5_dynamic",
+      "limit": null,
+      "expected_mean": 40.23976431483778,
+      "expected_min": 38.97346898909904,
+      "expected_max": 42.60340421336729,
+      "regret_mean": 0.25521601917079906,
+      "n_escalate_mean": 457.1666666666667,
+      "realized_mean": 37.23066666666667,
+      "n_exp_calls_mean": 61.5,
+      "c_exp_per_contact_mean": 0.246
+    }
+  ],
+  "worst_regret": {
+    "policy": "4_conformal",
+    "seed": 42,
+    "limit": null,
+    "regret_expected": 91.6097308598543
+  },
+  "scorer_pays_off": [
+    {
+      "limit": 50,
+      "realized_5_minus_2": -0.24599999999999925,
+      "pays_off": false
+    },
+    {
+      "limit": 100,
+      "realized_5_minus_2": -0.24600000000000044,
+      "pays_off": false
+    },
+    {
+      "limit": 150,
+      "realized_5_minus_2": -0.24599999999999986,
+      "pays_off": false
+    },
+    {
+      "limit": 200,
+      "realized_5_minus_2": -0.24600000000000163,
+      "pays_off": false
+    },
+    {
+      "limit": 250,
+      "realized_5_minus_2": -0.24599999999999925,
+      "pays_off": false
+    },
+    {
+      "limit": 300,
+      "realized_5_minus_2": -0.24599999999999986,
+      "pays_off": false
+    },
+    {
+      "limit": 350,
+      "realized_5_minus_2": -0.27683333333333354,
+      "pays_off": false
+    },
+    {
+      "limit": 423,
+      "realized_5_minus_2": -0.21516666666666615,
+      "pays_off": false
+    },
+    {
+      "limit": null,
+      "realized_5_minus_2": -0.26016666666666666,
+      "pays_off": false
+    }
+  ],
+  "any_limit_scorer_pays_off": false
+}

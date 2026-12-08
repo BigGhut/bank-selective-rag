@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bank-selective-rag"
+version = "0.1.0"
+description = "Selective prediction and decision policy for banking contact-center RAG"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.9.0",
+    "pandas>=2.0.0",
+    "pyarrow>=12.0.0",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7.0",
+    "rank-bm25>=0.2.2",
+    "pymorphy3>=2.0.0",
+    "torch>=2.0",
+    "transformers>=4.53.2",
+    "sentencepiece>=0.2.0",
+    "accelerate>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "datasets>=2.14.0",
+]
+rag = [
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=3.0.0",
+]
+llm = [
+    "torch>=2.0",
+    "transformers>=4.53.2",
+    "accelerate>=0.30",
+    "bitsandbytes>=0.43.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

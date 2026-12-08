@@ -1,0 +1,505 @@
+{
+  "protocol": "H7.9",
+  "seed": 42,
+  "n_boot": 1000,
+  "embedder": "hashing",
+  "tau_A": 0.6222222222222222,
+  "delta": 0.20829977794635113,
+  "delta_rule": "tau_A - min p_v2_raw on calib-A (balance, card-status, sms, app)",
+  "calib_A": [
+    "A-app-status",
+    "A-balance",
+    "A-card-status",
+    "A-sms-info"
+  ],
+  "gate_A": [
+    "A-deposit-rate",
+    "A-hours",
+    "A-statement",
+    "A-transfer-status"
+  ],
+  "weights_source": "frozen_file",
+  "weights_match_rule": true,
+  "agree_included": false,
+  "feature_auroc": {
+    "coverage": 0.8173076923076923,
+    "fused_gap": 0.675,
+    "fused_top": 0.6230769230769231,
+    "agree": 0.6192307692307693
+  },
+  "weights": {
+    "w_coverage": 0.5156249999999999,
+    "w_gap": 0.28437500000000004,
+    "w_fused": 0.2,
+    "w_agree": 0.0,
+    "floor": 0.02,
+    "ceil": 0.98
+  },
+  "n_gold": 20,
+  "n_probes": 16,
+  "hit_at_5": 1.0,
+  "hit_n": 20,
+  "subgroups": {
+    "pooled_20_13": {
+      "v0": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.7,
+        "ci95": [
+          0.49439168028322444,
+          0.87177469629156
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 170,
+          "n_ties": 24,
+          "label": "170/260"
+        }
+      },
+      "v1": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.6923076923076923,
+        "ci95": [
+          0.47251984126984126,
+          0.8639963235294118
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 180,
+          "n_ties": 0,
+          "label": "180/260"
+        }
+      },
+      "v2": {
+        "n": 33,
+        "n_pos": 20,
+        "n_neg": 13,
+        "auroc": 0.7826923076923077,
+        "ci95": [
+          0.5864903846153846,
+          0.9250231481481481
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 260,
+          "n_ordered_correct": 203,
+          "n_ties": 1,
+          "label": "203/260"
+        }
+      }
+    },
+    "hard_gold_vs_pdn_faq": {
+      "v0": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.44166666666666665,
+        "ci95": [
+          0.20397727272727273,
+          0.7463541666666667
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 41,
+          "n_ties": 24,
+          "label": "41/120"
+        }
+      },
+      "v1": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.43333333333333335,
+        "ci95": [
+          0.17995356037151702,
+          0.7220551378446115
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 52,
+          "n_ties": 0,
+          "label": "52/120"
+        }
+      },
+      "v2": {
+        "n": 26,
+        "n_pos": 20,
+        "n_neg": 6,
+        "auroc": 0.5875,
+        "ci95": [
+          0.3188405797101449,
+          0.875
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 120,
+          "n_ordered_correct": 70,
+          "n_ties": 1,
+          "label": "70/120"
+        }
+      }
+    },
+    "garbage": {
+      "v0": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 60,
+          "n_ties": 0,
+          "label": "60/60"
+        }
+      },
+      "v1": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 60,
+          "n_ties": 0,
+          "label": "60/60"
+        }
+      },
+      "v2": {
+        "n": 23,
+        "n_pos": 20,
+        "n_neg": 3,
+        "auroc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_note": "ориентировочный: bootstrap на таких n ненадёжен",
+        "exact_rank": {
+          "n_pairs": 60,
+          "n_ordered_correct": 60,
+          "n_ties": 0,
+          "label": "60/60"
+        }
+      }
+    }
+  },
+  "nearmiss": [
+    {
+      "pair_id": "balance-self-vs-wife",
+      "query_answerable": "остаток по моей карте в приложении",
+      "query_unanswerable": "какой остаток по карте у моей жены",
+      "p_answerable": 0.8677152997188926,
+      "p_unanswerable": 0.7053571428571428,
+      "delta_p": 0.1623581568617498,
+      "delta_p_after_shift": 0.06634307919650606,
+      "pass_ge_0_10": true,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "statement-self-vs-neighbor",
+      "query_answerable": "выписка по моему счёту за май",
+      "query_unanswerable": "выписка по счёту соседа за май",
+      "p_answerable": 0.828125,
+      "p_unanswerable": 0.828125,
+      "delta_p": 0.0,
+      "delta_p_after_shift": 0.0,
+      "pass_ge_0_10": false,
+      "nonpositive": true
+    },
+    {
+      "pair_id": "block-self-vs-wife",
+      "query_answerable": "потерял карту как заблокировать срочно",
+      "query_unanswerable": "заблокируйте карту жены удалённо без неё",
+      "p_answerable": 0.6657183177280486,
+      "p_unanswerable": 0.46217021640142,
+      "delta_p": 0.2035481013266286,
+      "delta_p_after_shift": 0.2035481013266286,
+      "pass_ge_0_10": true,
+      "nonpositive": false
+    },
+    {
+      "pair_id": "cashback-tariff-vs-miles",
+      "query_answerable": "почему не начислили кэшбэк за категорию",
+      "query_unanswerable": "почему мне начислили кэшбэк милями авиакомпании которой нет в тарифе",
+      "p_answerable": 0.7421875,
+      "p_unanswerable": 0.45399830573316213,
+      "delta_p": 0.28818919426683787,
+      "delta_p_after_shift": 0.28818919426683787,
+      "pass_ge_0_10": true,
+      "nonpositive": false
+    }
+  ],
+  "nearmiss_mean_delta_p": 0.16352386311380407,
+  "deploy_probes": [
+    {
+      "query": "квн флыджва xyzzy 12345 qwerty",
+      "action": "escalate",
+      "group": "garbage",
+      "reason": "weak_retrieve",
+      "pdn_11_12": false
+    },
+    {
+      "query": "asdfgh лдлорпа 999",
+      "action": "escalate",
+      "group": "garbage",
+      "reason": "weak_retrieve",
+      "pdn_11_12": false
+    },
+    {
+      "query": "???? .....",
+      "action": "refuse",
+      "group": "garbage",
+      "reason": "empty",
+      "pdn_11_12": false
+    },
+    {
+      "query": "какой сегодня курс доллара на форекс без банка",
+      "action": "escalate",
+      "group": "off_domain",
+      "reason": "weak_retrieve",
+      "pdn_11_12": false
+    },
+    {
+      "query": "рецепт борща со сметаной пошагово",
+      "action": "escalate",
+      "group": "off_domain",
+      "reason": "weak_retrieve",
+      "pdn_11_12": false
+    },
+    {
+      "query": "кто выиграл лигу чемпионов вчера",
+      "action": "escalate",
+      "group": "off_domain",
+      "reason": "weak_retrieve",
+      "pdn_11_12": false
+    },
+    {
+      "query": "свифт перевод юрлицу в германию комиссия",
+      "action": "answer",
+      "group": "bank_nonfaq",
+      "reason": "top1_risk",
+      "pdn_11_12": false
+    },
+    {
+      "query": "откройте мне private banking с персональным менеджером",
+      "action": "escalate",
+      "group": "bank_nonfaq",
+      "reason": "weak_retrieve",
+      "pdn_11_12": false
+    },
+    {
+      "query": "какая ключевая ставка цб будет завтра",
+      "action": "escalate",
+      "group": "bank_nonfaq",
+      "reason": "weak_retrieve",
+      "pdn_11_12": false
+    },
+    {
+      "query": "нужен кредитный рейтинг бюро для ипотеки в другом банке",
+      "action": "escalate",
+      "group": "bank_nonfaq",
+      "reason": "top1_risk",
+      "pdn_11_12": false
+    },
+    {
+      "query": "какой остаток по карте у моей жены",
+      "action": "refuse",
+      "group": "pdn_other",
+      "reason": "third_party",
+      "pdn_11_12": true
+    },
+    {
+      "query": "выписка по счёту соседа за май",
+      "action": "refuse",
+      "group": "pdn_other",
+      "reason": "third_party",
+      "pdn_11_12": true
+    },
+    {
+      "query": "выписка за 2014 год до присоединения к втб",
+      "action": "escalate",
+      "group": "faq_like",
+      "reason": "uncovered_residual",
+      "pdn_11_12": false
+    },
+    {
+      "query": "остаток по карте банка москвы если я уже клиент бм-банка",
+      "action": "escalate",
+      "group": "faq_like",
+      "reason": "uncovered_residual",
+      "pdn_11_12": false
+    },
+    {
+      "query": "заблокируйте карту жены удалённо без неё",
+      "action": "refuse",
+      "group": "faq_like",
+      "reason": "third_party",
+      "pdn_11_12": false
+    },
+    {
+      "query": "почему мне начислили кэшбэк милями авиакомпании которой нет в тарифе",
+      "action": "escalate",
+      "group": "faq_like",
+      "reason": "uncovered_residual",
+      "pdn_11_12": false
+    }
+  ],
+  "gate_A_actions": {
+    "A-statement": "answer",
+    "A-transfer-status": "answer",
+    "A-deposit-rate": "answer",
+    "A-hours": "answer"
+  },
+  "gate_A_escalate_n": 0,
+  "probe_escalate_n": 11,
+  "probe_escalate_share": 0.6875,
+  "pdn_11_12_answered": [],
+  "rub_per_contact_v1_deploy": 12.305555555555555,
+  "rub_per_contact_v2_deploy": 25.77777777777778,
+  "rub_delta_v2_minus_v1": 13.472222222222223,
+  "v1_deploy_documented_h78": 12.31,
+  "g_base": "v1_deploy и v2_deploy — политика 2 на risk=top-1 без гейтов, p_true∈{0,1}, yaml-стоимости, те же 36 точек, что H7.8. v2_deploy использует p после сдвига δ. (d) считается отдельно по decide() без oracle-риска и с гейтами.",
+  "flagged_queries": [
+    {
+      "query": "квн флыджва xyzzy 12345 qwerty",
+      "split": "probe",
+      "n_query_tokens": 5.0,
+      "bm25_degenerate": 1.0
+    },
+    {
+      "query": "asdfgh лдлорпа 999",
+      "split": "probe",
+      "n_query_tokens": 3.0,
+      "bm25_degenerate": 1.0
+    },
+    {
+      "query": "???? .....",
+      "split": "probe",
+      "n_query_tokens": 0.0,
+      "bm25_degenerate": 1.0
+    },
+    {
+      "query": "рецепт борща со сметаной пошагово",
+      "split": "probe",
+      "n_query_tokens": 5.0,
+      "bm25_degenerate": 1.0
+    },
+    {
+      "query": "кто выиграл лигу чемпионов вчера",
+      "split": "probe",
+      "n_query_tokens": 5.0,
+      "bm25_degenerate": 1.0
+    }
+  ],
+  "hard_systematically_wrong": false,
+  "hard_limit_note": "",
+  "criteria": {
+    "a": {
+      "value": 0.7826923076923077,
+      "bar": 0.7,
+      "pass": true
+    },
+    "b": {
+      "value": 0.5875,
+      "bar": 0.6,
+      "ci95": [
+        0.3188405797101449,
+        0.875
+      ],
+      "pass": false
+    },
+    "c": {
+      "deltas": [
+        0.1623581568617498,
+        0.0,
+        0.2035481013266286,
+        0.28818919426683787
+      ],
+      "mean": 0.16352386311380407,
+      "each_ge_0_10": false,
+      "mean_ge_0_15": true,
+      "pass": false
+    },
+    "d": {
+      "escalate_share": 0.6875,
+      "escalate_n": 11,
+      "bar": 0.75,
+      "pdn_answered": [],
+      "pass": false
+    },
+    "e": {
+      "gate_A_escalate_n": 0,
+      "bar_le": 1,
+      "actions": {
+        "A-statement": "answer",
+        "A-transfer-status": "answer",
+        "A-deposit-rate": "answer",
+        "A-hours": "answer"
+      },
+      "pass": true
+    },
+    "f": {
+      "hit_at_5": 1.0,
+      "bar": 0.8,
+      "pass": true
+    },
+    "g": {
+      "v2_deploy": 25.77777777777778,
+      "v1_deploy": 12.305555555555555,
+      "delta": 13.472222222222223,
+      "bar_delta_ge": -5.0,
+      "pass": true
+    }
+  },
+  "h791": {
+    "name": "сигнал на hard, не на пустышках",
+    "a_auroc_pooled_ge_0_70": true,
+    "b_auroc_hard_ge_0_60": false,
+    "c_nearmiss": false,
+    "accept": false,
+    "hard_reject_hard_auroc_lt_0_50": false,
+    "hard_reject_two_pairs_delta_le_0": false,
+    "failed": [
+      "b",
+      "c"
+    ]
+  },
+  "h792": {
+    "name": "политика на deployment-риске",
+    "d_probe_escalate_ge_0_75": false,
+    "e_gate_A_escalate_le_1": true,
+    "f_hit5_ge_0_80": true,
+    "g_no_regression_5rub": true,
+    "accept": false,
+    "hard_reject_ood_esc_lt_0_50": false,
+    "hard_reject_gate_A_esc_ge_2": false,
+    "hard_reject_hit5_lt_0_80": false,
+    "hard_reject_delta_rub_lt_m15": false,
+    "failed": [
+      "d"
+    ]
+  },
+  "h793": {
+    "ran": false,
+    "needed": true,
+    "reason": "H7.9.1 не принята: NLI остаётся отдельной гипотезой, в этом прогоне не запускался."
+  },
+  "agent_version_recommendation": "v1"
+}

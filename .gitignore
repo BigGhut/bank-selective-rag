@@ -1,0 +1,45 @@
+# parquet/кэш/отчёты не распространяются: данные — только через
+# scripts/download_datasets.py (лицензии см. NOTICE.md).
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv-tf453/
+.hf/
+data/
+logs/
+results/
+*.parquet
+.env
+.env.*
+
+# Главы диссертации, рабочие промпты и внутренние черновики (не для публичного репо)
+*.docx
+AGENTS.md
+HANDOFF.md
+RESEARCH.md
+DATA_REVIEW.md
+architecture.txt
+02_breadcrumb_*.md
+Промпт_*.md
+План_работы_над_диссертацией.md
+Дорожная_карта_коммерческих_улучшений.md
+Теоретические_основы_RAG_отчёт_исследования.md
+
+# Локальные промежуточные файлы разметки
+razmetka_qtype_exp1/
+razmetka_qtype_exp1.zip
+kb_chunks_enriched*.csv
+layer_B_relevance_filled.csv
+pairs_h795.csv*
+
+# Логи, временные прогоны и дубликаты в reports/
+reports/*.png
+reports/*.log
+reports/*.err
+reports/*.out
+reports/*.status
+reports/pdf_previews/
+reports/2026-11-09_*/
+reports/annotation_*/
+reports/rag_agent_architecture.pdf

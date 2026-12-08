@@ -1,0 +1,84 @@
+{
+  "non_degradation_rate": {
+    "value": 1.0,
+    "n_total": 36,
+    "n_degraded": 0,
+    "degraded_queries": []
+  },
+  "retrieval_size_robustness": {
+    "action_stability_rate": 1.0,
+    "hit_stability_rate_gold": 0.85,
+    "mean_p_hat_std": 0.0,
+    "mean_p_hat_range": 0.0,
+    "max_p_hat_range": 0.0,
+    "k_values": [
+      1,
+      3,
+      5,
+      10,
+      15,
+      20
+    ],
+    "per_k_summary": {
+      "1": {
+        "n_answer": 14,
+        "n_escalate": 18,
+        "n_refuse": 4,
+        "n_clarify": 0,
+        "hit_rate_gold": 0.85,
+        "mean_p_hat": 0.6231
+      },
+      "3": {
+        "n_answer": 14,
+        "n_escalate": 18,
+        "n_refuse": 4,
+        "n_clarify": 0,
+        "hit_rate_gold": 0.95,
+        "mean_p_hat": 0.6231
+      },
+      "5": {
+        "n_answer": 14,
+        "n_escalate": 18,
+        "n_refuse": 4,
+        "n_clarify": 0,
+        "hit_rate_gold": 1.0,
+        "mean_p_hat": 0.6231
+      },
+      "10": {
+        "n_answer": 14,
+        "n_escalate": 18,
+        "n_refuse": 4,
+        "n_clarify": 0,
+        "hit_rate_gold": 1.0,
+        "mean_p_hat": 0.6231
+      },
+      "15": {
+        "n_answer": 14,
+        "n_escalate": 18,
+        "n_refuse": 4,
+        "n_clarify": 0,
+        "hit_rate_gold": 1.0,
+        "mean_p_hat": 0.6231
+      },
+      "20": {
+        "n_answer": 14,
+        "n_escalate": 18,
+        "n_refuse": 4,
+        "n_clarify": 0,
+        "hit_rate_gold": 1.0,
+        "mean_p_hat": 0.6231
+      }
+    },
+    "n_unstable": 0,
+    "unstable_queries": []
+  },
+  "retrieval_order_robustness": {
+    "value": 1.0,
+    "n_shuffles": 10,
+    "n_total": 36,
+    "n_unstable": 0,
+    "mean_p_hat_std": 0.0,
+    "max_p_hat_std": 0.0,
+    "unstable_queries": []
+  }
+}

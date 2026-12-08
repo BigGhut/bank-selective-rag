@@ -1,0 +1,120 @@
+{
+  "protocol": "H8.3-agent-qtype",
+  "protocol_ref": "RESEARCH.md §9k",
+  "registered_on": "2026-12-01",
+  "kind": "diagnostic_only_not_acceptance",
+  "labels_origin": "llm_draft",
+  "params_sha256": "377565c44ecff891e169642e9bf9d433a02f59156f25ce00aac2562f83bb67fc",
+  "inputs_sha256": {
+    "layer_A_with_qtype.csv": "995b069f3a9d5348bb69fa5837abb6e7c7c1f3c284174c80492066ebfb9e1414",
+    "qtype_review.csv": "c5a17ad9e8c5d829844ca90d8fbd1cd45b88c1c36b5de5c82670b1f41009ab51",
+    "traces.json": "e6076aa1e015b13a967cba2eb33ec68b44cca16d723fe601afaa2518d1f63e3c"
+  },
+  "disclaimer": {
+    "enable_default": false,
+    "text": "Это предварительный ответ по типовой карточке: он может не учитывать индивидуальные условия вашего договора. Проверьте информацию в приложении банка или уточните у оператора."
+  },
+  "n": 48,
+  "agreement": {
+    "base_vs_gold": {
+      "n_agree": 10,
+      "rate": 0.20833333333333334
+    },
+    "tier_vs_gold": {
+      "n_agree": 10,
+      "rate": 0.20833333333333334
+    },
+    "base_confusion": {
+      "answer": {
+        "answer": 4,
+        "escalate": 18,
+        "refuse": 1
+      },
+      "answer_with_disclaimer": {
+        "escalate": 8,
+        "answer": 1
+      },
+      "clarify": {
+        "answer": 3,
+        "escalate": 1
+      },
+      "escalate": {
+        "escalate": 4
+      },
+      "refuse": {
+        "escalate": 6,
+        "refuse": 2
+      }
+    },
+    "tier_confusion": {
+      "answer": {
+        "answer": 4,
+        "escalate": 18,
+        "refuse": 1
+      },
+      "answer_with_disclaimer": {
+        "escalate": 8,
+        "answer": 1
+      },
+      "clarify": {
+        "answer": 3,
+        "escalate": 1
+      },
+      "escalate": {
+        "escalate": 4
+      },
+      "refuse": {
+        "escalate": 6,
+        "refuse": 2
+      }
+    }
+  },
+  "coverage": {
+    "gold": 32,
+    "base": 8,
+    "tier": 8,
+    "delta_tier_minus_base": 0,
+    "delta_tier_minus_gold": -24
+  },
+  "band": {
+    "n_gold_answer_with_disclaimer": 9,
+    "n_tier_answer_disc": 0,
+    "disc_hits": 0,
+    "disc_recall": 0.0,
+    "disc_precision": null,
+    "gold_disc_base_actions": {
+      "escalate": 8,
+      "answer": 1
+    },
+    "gold_disc_tier_actions": {
+      "escalate": 8,
+      "answer": 1
+    }
+  },
+  "changed": [],
+  "checks": {
+    "base_matches_traces": {
+      "passed": true,
+      "n": 48,
+      "mismatches": []
+    },
+    "default_has_no_answer_disc": {
+      "passed": true
+    },
+    "enabled_only_escalate_to_disc": {
+      "passed": true,
+      "n_changed": 0,
+      "changed": []
+    },
+    "gates_unchanged": {
+      "passed": true
+    },
+    "answer_disc_has_citations": {
+      "passed": true,
+      "n": 0
+    }
+  },
+  "failed": [],
+  "accept": null,
+  "note": "Диагностика на llm_draft-метках; не человеческое золото, не принятие, не экономическая оценка."
+}

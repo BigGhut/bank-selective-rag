@@ -1,0 +1,152 @@
+{
+  "policies": [
+    {
+      "policy": "0_always",
+      "profit_mean": 27.755,
+      "profit_ci95_lo": 21.789,
+      "profit_ci95_hi": 33.201,
+      "coverage": 1.0,
+      "selective_error": 0.3395,
+      "n_escalate": 0,
+      "proxy_csat": 0.7284,
+      "ece": 0.0235,
+      "n_test": null,
+      "eval_scope": "full",
+      "n_escalate_test": null
+    },
+    {
+      "policy": "1_acc_0.5",
+      "profit_mean": 39.252,
+      "profit_ci95_lo": 35.008,
+      "profit_ci95_hi": 43.268,
+      "coverage": 0.7835,
+      "selective_error": 0.2623,
+      "n_escalate": 433,
+      "proxy_csat": 0.7706,
+      "ece": 0.0235,
+      "n_test": null,
+      "eval_scope": "full",
+      "n_escalate_test": null
+    },
+    {
+      "policy": "2_profit",
+      "profit_mean": 28.142,
+      "profit_ci95_lo": 24.415,
+      "profit_ci95_hi": 31.756,
+      "coverage": 0.6125,
+      "selective_error": 0.2106,
+      "n_escalate": 775,
+      "proxy_csat": 0.7805,
+      "ece": 0.0235,
+      "n_test": null,
+      "eval_scope": "full",
+      "n_escalate_test": null
+    },
+    {
+      "policy": "2_overtime",
+      "profit_mean": 15.793,
+      "profit_ci95_lo": 11.569,
+      "profit_ci95_hi": 20.064,
+      "coverage": 0.6125,
+      "selective_error": 0.2106,
+      "n_escalate": 775,
+      "proxy_csat": 0.7805,
+      "ece": 0.0235,
+      "n_test": null,
+      "eval_scope": "full",
+      "n_escalate_test": null
+    },
+    {
+      "policy": "3_milp",
+      "profit_mean": 38.33,
+      "profit_ci95_lo": 33.652,
+      "profit_ci95_hi": 42.471,
+      "coverage": 0.85,
+      "selective_error": 0.2847,
+      "n_escalate": 300,
+      "proxy_csat": 0.7614,
+      "ece": 0.0235,
+      "n_test": null,
+      "eval_scope": "full",
+      "n_escalate_test": null
+    },
+    {
+      "policy": "4_conformal",
+      "profit_mean": -47.657,
+      "profit_ci95_lo": -49.107,
+      "profit_ci95_hi": -46.249,
+      "coverage": 0.0286,
+      "selective_error": 0.1,
+      "n_escalate": 1943,
+      "proxy_csat": 0.7063,
+      "ece": 0.031,
+      "n_test": 1400,
+      "eval_scope": "test-only (1400/2000)",
+      "n_escalate_test": 1360
+    },
+    {
+      "policy": "5_dynamic",
+      "profit_mean": 25.971,
+      "profit_ci95_lo": 22.289,
+      "profit_ci95_hi": 29.483,
+      "coverage": 0.605,
+      "selective_error": 0.2091,
+      "n_escalate": 790,
+      "proxy_csat": 0.7803,
+      "ece": 0.0235,
+      "n_test": null,
+      "eval_scope": "full",
+      "n_escalate_test": null
+    }
+  ],
+  "aurc_risk": 0.1977041836354642,
+  "auc_profit": 7.879424999999998,
+  "opt_tau": 0.4597435897435897,
+  "opt_tau_expected": 0.48384615384615376,
+  "opt_tau_gap_calibration": -2.6361992291603755,
+  "policy2_profit_on_tau_grid": 28.1425,
+  "policy2_coverage_on_tau_grid": 0.6125,
+  "opt_chow_shift_delta": -0.3,
+  "opt_chow_shift_profit": 39.56,
+  "gap_global_vs_chow_shift": -0.13,
+  "per_risk_oracle": [
+    {
+      "risk": "A",
+      "n": 960,
+      "oracle_tau": 0.05,
+      "oracle_profit": 84.25,
+      "oracle_coverage": 1.0
+    },
+    {
+      "risk": "B",
+      "n": 360,
+      "oracle_tau": 0.05,
+      "oracle_profit": 53.0,
+      "oracle_coverage": 1.0
+    },
+    {
+      "risk": "C",
+      "n": 239,
+      "oracle_tau": 0.3874358974358974,
+      "oracle_profit": 11.682,
+      "oracle_coverage": 0.9916
+    },
+    {
+      "risk": "D",
+      "n": 255,
+      "oracle_tau": 0.5079487179487179,
+      "oracle_profit": -51.882,
+      "oracle_coverage": 0.1373
+    },
+    {
+      "risk": "unknown",
+      "n": 186,
+      "oracle_tau": 0.4356410256410256,
+      "oracle_profit": -49.258,
+      "oracle_coverage": 0.0161
+    }
+  ],
+  "tight_capacity": 300,
+  "policy2_escalations": 775,
+  "hypothesis_762": true
+}

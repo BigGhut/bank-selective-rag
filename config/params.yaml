@@ -1,0 +1,262 @@
+# Все 🧩-допущения и калибруемые параметры. Код не хардкодит стоимости.
+# Источники: RESEARCH.md §2.2, §6.2, §6.3, §7.1.
+
+seed: 42
+
+operator:
+  # OCC Group vendor price, incoming minute (RESEARCH §2.2)
+  cost_per_min_rub: 13.0
+  aht_min: 4.0
+  # Полная стоимость эскалации этого обращения (C_human · t).
+  # В p* входит в числитель со знаком минус. Задаётся независимо от S.
+  escalate_cost_rub: 52.0   # 13 ₽/мин × 4 мин
+
+savings:
+  # Инкремент относительно базы «всегда эскалировать».
+  S_rub: 120.0
+  R_rub: 0.0
+  # true: эскалация тоже получает S (клиент обслужен оператором).
+  # false — текущая модель, EP_escalate = −C_human·t − C_escalate.
+  escalate_receives_S: false
+
+error:
+  C_err_rub: 50.0
+  C_churn_rub: 0.0
+  # Регуляторный вес по категории риска A/B/C/D/unknown (§2.3, §3.5)
+  # unknown — явный вес для непонятного трафика (раньше молча fallback на D).
+  C_reg_by_risk:
+    A: 10.0    # статус
+    B: 25.0    # консультация
+    C: 60.0    # заявка
+    D: 200.0   # претензия — эскалация почти всегда
+    unknown: 200.0  # непонятный трафик судится строго; значение = D, но задано явно
+
+compute:
+  C_answer_rub: 2.0
+  C_escalate_rub: 0.0
+  # Стоимость одного вызова «дорогого» скорера p_exp (политика 5).
+  # Раньше вызов был бесплатен, что завышало прибыль политики 5.
+  C_exp_rub: 8.0
+
+stream:
+  n_contacts: 2000          # смоук; полный месяц ~200_000
+  # Единственный источник доли unknown — unknown_share.
+  # risk_mix задаёт условное распределение P(risk | known) и нормируется по A–D.
+  unknown_share: 0.10
+  risk_mix:                 # априор §2.3 (условный на known, сумма A–D = 1.0)
+    A: 0.5143
+    B: 0.2
+    C: 0.14285
+    D: 0.14285
+  base_accuracy:            # базовая точность по категориям риска
+    A: 0.82
+    B: 0.70
+    C: 0.58
+    D: 0.40
+    unknown: 0.28
+  p_hat_noise_std: 0.08     # шум оценки уверенности
+  p_true_scale: 0.95        # калибровка p_true = p_hat * scale + shift
+  p_true_shift: 0.02
+  p_exp_noise_std: 0.02     # шум дорогого скорера p_exp
+
+rag:
+  kb_path: data/kb/bank_faq.yaml
+  embedder: hashing          # hashing | e5 (intfloat/multilingual-e5-small)
+  # raw — бейзлайн: эмбеддинг «заголовок. текст». breadcrumb — префикс только в эмбеддинге.
+  embed_text: raw
+  breadcrumb_source: kb_chunks_enriched_v2.csv
+  breadcrumb_id_map: data/annotation/pilot_v1/coordinator/chunk_id_map.json
+  lemmatize: false           # H8.1: дефолт false и после accept. См. RESEARCH.md §9f.
+  top_n: 20
+  top_k: 5
+  bm25_weight: 0.5
+  dense_weight: 0.5
+  # H7.8 v1: веса только здесь; не учить на 36 eval.
+  # version: v1 | v2. v2 — только после accept H7.9; при reject агент остаётся на v1.
+  # Числовые веса v1 не крутить. Веса v2 живут в reports/h79_weights.json и, после accept, в p_hat.v2.
+  p_hat:
+    version: v1
+    w_fused: 0.40
+    w_gap: 0.25
+    w_agree: 0.20
+    w_overlap: 0.15
+    floor: 0.02
+    ceil: 0.98
+  # H8.2: только явный эксперимент. Дефолт агента не загружает CE.
+  rerank:
+    enabled: false
+    model_name: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+    revision: 1427fd652930e4ba29e8149678df786c240d8825
+    max_length: 256
+    batch_size: 20
+    num_threads: 4
+  # Селектор агента (не Чоу): refuse/clarify и unknown-риск при слабом retrieve.
+  # version: v1 | v2 (RESEARCH.md §9l). Дефолт v1; v2 включается явным флагом.
+  gates:
+    version: v1
+    coverage_min_for_top1_risk: 0.20
+    clarify_max_tokens: 2
+    residual:
+      enable: true
+      leftover_many: 4
+      leftover_with_short: 3
+      short_len: 2
+    v2:
+      # Закрытые лексические списки зафиксированы в RESEARCH.md §9l и src/rag/gates_v2.py.
+      window_top_n: 3
+      window_fused_delta: 0.15
+      cov_content_min: 0.50
+      indiv_core_cov_min: 0.50
+      new_entities_max: 1
+      clarify_max_content: 2
+      clarify_fused_gap_max: 0.15
+    third_party_patterns:
+      - "жен[аыуе]"
+      - "муж[ауе]?"
+      - "сосед[а-яё]*"
+      - "сын[ауе]?"
+      - "доч[ьеи]"
+      - "дочер"
+      - "мат[ьеи]"
+      - "отец|отц[ауе]"
+      - "мам[аеуы]"
+      - "пап[аеуы]"
+      - "брат[ауе]?"
+      - "сестр"
+      - "друг[аиеу]"
+      - "коллег"
+      - "чуж(ой|ая|ого|ему)"
+      - "треть(его|им|ему)"
+  generator:
+    model_name: "ai-sage/GigaChat3-10B-A1.8B"
+    quantization: "native-fp8"  # веса уже FP8; int8/bnb несовместим. На cc<8.9 (RTX 3060) — де-квант в bf16 + cpu_offload
+    torch_dtype: "bfloat16"
+    trust_remote_code: true
+    max_context_len: 8192
+    vram_budget_gb: 12.0
+    max_new_tokens: 256
+    cpu_offload: true
+  # H7.9.3: NLI не входит в p_hat и не вызывается агентом. Бары — шкала p_nli=(s+1)/2.
+  # Модель заморожена до прогона (MIT, HF API 2026-10-19). См. RESEARCH.md §9c.
+  nli:
+    model_name: MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+    max_length: 512
+    batch_size: 8
+    num_threads: 4
+    auroc_pooled_min: 0.70
+    auroc_hard_min: 0.60
+    delta_each_min: 0.10
+    delta_mean_min: 0.15
+    hard_reject_auroc: 0.50
+    hard_reject_nonpositive_pairs: 2
+  # H7.9.4: одно правило до прогона. В p_hat агента не входит. См. RESEARCH.md §9d.
+  h794:
+    w_coverage: 0.5
+    w_nli: 0.5
+    auroc_pooled_min: 0.70
+    auroc_hard_min: 0.60
+    delta_each_min: 0.10
+    delta_mean_min: 0.15
+    auroc_slack: 0.03
+    ood_escalate_min: 0.75
+    hard_reject_auroc: 0.50
+    hard_reject_nonpositive_pairs: 2
+  # H7.9.5: бары решения. δ не хранится здесь — он считается на 20 золотых. См. RESEARCH.md §9e.
+  h795:
+    c_sys_max_fails: 2
+    c_sys_g_max_fails: 1
+    ood_escalate_min: 0.75
+    gold_answer_slack: 0.10
+    hard_reject_gold_slack: 0.20
+  # H8.1: бары этапа 1. Дефолт lemmatize выше не включает их сам.
+  h81:
+    delta_auroc_min: 0.05
+    hit_at_1_min: 0.90
+    hit_at_5_required: 1.0
+    mean_gap_min: 0.213
+    hard_auroc_floor: 0.50
+  # H8.2: бары разведочного этапа 1, не принятие на старом eval.
+  h82:
+    delta_auroc_min: 0.05
+    hit_at_1_min: 0.90
+    hit_at_5_required: 1.0
+    nearmiss_median_abs_ce_top_min: 0.15
+    latency_p95_max_ms: 500.0
+    hard_reject_ce_top_auroc_min: 0.60
+    hard_reject_latency_p95_ms: 1000.0
+
+annotation_pilot:
+  query_count: 48
+  design_slice_counts:
+    routine_faq: 16
+    subject_context: 8
+    clarification: 6
+    evidence_boundary: 6
+    multi_intent: 4
+    bank_nonfaq: 4
+    off_domain: 2
+    garbage: 2
+
+policy:
+  accuracy_threshold: 0.5
+  conformal_alpha: 0.10
+  calib_frac: 0.30            # доля калибровки в policy_conformal
+  capacity_share: 0.40      # доля потока, которую операторы могут взять
+  tight_capacity_share: 0.15  # дефицитный сценарий эксперимента (§7.4)
+  overtime_mult: 2.0        # штраф овертайма за эскалации сверх capacity
+  dynamic_band: 0.08        # серая зона политики 5 вокруг порога
+  n_boot: 1000              # ресемплов bootstrap для 95% CI
+
+# H8.3 (RESEARCH §9i): дисклеймерный ярус. Дефолт выключен: агент остаётся
+# на политике 2. Интеграция §9j: при enable=true decide() использует
+# policy_profit_disc; текст ниже добавляется только к answer_disc.
+disclaimer:
+  enable: false
+  lambda_reg: 0.50          # доля снятой регуляторно-репутационной надбавки
+  s_disc_rub: 0.0           # вычет из S на хеджированном ответе
+  C_disc_rub: 1.0           # дополнительная стоимость дисклеймера
+  text: "Это предварительный ответ по типовой карточке: он может не учитывать индивидуальные условия вашего договора. Проверьте информацию в приложении банка или уточните у оператора."
+
+# Политика 5b: доля лимита, окно ±k вокруг отсечки. k=0 — окно пустое, совпадает с политикой 2.
+policy5b:
+  k_frac_default: 0.1
+  k_fracs: [0.05, 0.1, 0.2]
+  epsilon_default: 0.05
+  epsilons: [0.05, 0.1]
+  # Семейная ошибка для сетки лимит × k/ε. Одна клетка без поправки не считается устойчивой.
+  familywise_alpha: 0.05
+
+# Политика 4b без лимита: целевая доля эскалаций. При лимите q = limit/n.
+policy4b:
+  q_default: 0.15
+  q_unlimited: [0.1, 0.15, 0.2]
+
+# Кривая прибыли от лимита операторов. 423 — безлимитные эскалации политики 2 на seed 42.
+capacity_curve:
+  seeds: [42, 43, 44, 45, 46, 47]
+  limits: [50, 100, 150, 200, 250, 300, 350, 423]
+  compare_limits: [100, 200, 300]
+
+# Чувствительность p* и прибыли к ценам. Шаг 10% на отрезке ±50%.
+price_sensitivity:
+  scale_min: 0.5
+  scale_max: 1.5
+  scale_step: 0.1
+  capacity: 300
+
+# Интервалы AUROC (DeLong и стратифицированный бутстрап). Не путать с policy.n_boot.
+eval:
+  auroc_ci:
+    n_boot: 10000
+    alpha: 0.05             # 95% CI
+    halfwidth_target: 0.05
+    agree_tol: 0.02         # допуск согласия DeLong и бутстрапа на синтетике
+    n_sim: 40               # повторов симуляции размера выборки на одну точку n
+    n_max: 4000             # верх поиска n, при котором полуширина ≤ halfwidth_target
+
+# Эксперимент 2. Отдельный индекс, бейзлайновый не пересоздаётся.
+# Qdrant в проекте нет: коллекция — имя второго in-memory HybridIndex.
+exp2_breadcrumb:
+  embed_text: breadcrumb
+  collection: exp2_breadcrumb_hashing
+  backend: in_memory_hybrid

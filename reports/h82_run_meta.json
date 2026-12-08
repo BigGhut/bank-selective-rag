@@ -1,0 +1,23 @@
+{
+  "protocol": "H8.2",
+  "seed": 42,
+  "n_boot": 1000,
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.12.0+cu130",
+    "transformers": "5.11.0"
+  },
+  "baseline_pytest_before_edits": "184 passed, 2 warnings in 44.09s",
+  "sha256": {
+    "src/rag/agent.py": "2e9228120632d7d4aa652cad6dd34ea41505fb24d49874b6b946988c63d5d7ab",
+    "src/rag/h82.py": "cb11527ccb93a0a341f27cd1fc58815918a04dc19de4b3f6dad8da9cf36cb9af",
+    "src/rag/index.py": "5a7338cc6f794548dc676c8a9e3c62acb86043d0378e76140df8afc3d8d287af",
+    "src/rag/p_hat.py": "e80885d12b4dfc0cac10a22ffc7f0e56ba5eb5bfaadc338596e983029abe2073",
+    "src/rag/rerank.py": "30e872b8c91dfab9a43d1bad8db3dd18b867620f3e8dfbe7e50b0650896fc9f9",
+    "config/params.yaml": "2ce527cec533334cd132a8c13969406bd084695bfed375423d4b28ca9b5c1a6c",
+    "reports/h79_per_query.csv": "c6f75aead976750feddad9c31334c0cc8b245f6d7a008869f088e41352646771",
+    "reports/h79_weights.json": "aa2640f515d5298ca83c8941358e3299466e3707ae4419891874523e8e7b3f4c",
+    "reports/h82_weights.json": "8809d72ce240393ac1c347624fdb4ac73516cfd10cda5571f0df5efa429a0351"
+  }
+}
